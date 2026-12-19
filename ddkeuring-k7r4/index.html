@@ -257,7 +257,6 @@ footer .klein{margin-top:28px;font-size:13px;color:#8A94A6}
         <div class="stat"><b>18+</b><small>jaar bouwkundige ervaring</small></div>
         <div class="stat cetigo"><img src="cetigo.png" alt="CETIGO gecertificeerd" width="44" height="44"><small>CETIGO-gecertificeerd</small></div>
       </div>
-      <p class="quote-mini">“[Korte quote uit een echte Google-review]” <span>[Naam], [plaats]</span></p>
     </div>
 
     <div class="form" id="aanvragen">
@@ -437,7 +436,7 @@ footer .klein{margin-top:28px;font-size:13px;color:#8A94A6}
   </div>
 </footer>
 
-<div class="sticky" id="sticky">
+<div class="sticky weg" id="sticky">
   <a class="btn ghost" href="tel:0299700206">Bellen</a>
   <a class="btn" href="#aanvragen">Afspraak aanvragen</a>
 </div>
@@ -446,8 +445,9 @@ footer .klein{margin-top:28px;font-size:13px;color:#8A94A6}
 function verstuur(f){f.style.display='none';f.parentNode.querySelector('.bedankt').style.display='block';return false}
 // sticky balk weg bij formulier en footer, zodat hij niets overlapt
 const s=document.getElementById('sticky');
-const io=new IntersectionObserver(e=>{s.classList.toggle('weg',e.some(x=>x.isIntersecting))},{threshold:0.1});
-io.observe(document.getElementById('aanvragen'));io.observe(document.querySelector('footer'));
+const zicht=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?zicht.add(x.target):zicht.delete(x.target));s.classList.toggle('weg',zicht.size>0)},{threshold:0});
+['.hero','#aanvragen','footer'].forEach(q=>io.observe(document.querySelector(q)));
 </script>
 </body>
 </html>
