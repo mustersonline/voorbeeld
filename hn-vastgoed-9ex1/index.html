@@ -61,6 +61,8 @@ nav a:hover{text-decoration:underline}
 .hero-text{padding:56px 6vw 48px 56px;display:flex;flex-direction:column;justify-content:center;max-width:680px}
 .hero h1{font-size:clamp(34px,4.2vw,54px);margin-bottom:14px}
 .hero .sub{font-size:19px;margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.photo-pill{display:none;position:absolute;left:14px;bottom:12px;background:rgba(252,255,252,.95);color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px;align-items:center;gap:6px}
+.photo-pill b{font-family:"Playfair Display",serif;font-size:16px}
 .avatar{width:52px;height:52px;border-radius:50%;flex:none;background:url(img/hero.webp) 50% 18%/260% no-repeat;border:2px solid var(--white);box-shadow:0 0 0 1px var(--beige);display:none}
 form.lead-form{background:var(--white);border:1px solid var(--sand);padding:20px;border-radius:var(--r);display:grid;gap:10px}
 .lead-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -75,7 +77,7 @@ form.lead-form{background:var(--white);border:1px solid var(--sand);padding:20px
 .badges{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .badge{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;color:var(--ink)}
 .badge b{font-family:"Playfair Display",serif;font-size:20px}
-.stars{color:#C9A227;letter-spacing:1px;font-size:14px}
+.stars{color:var(--green);letter-spacing:1px;font-size:14px}
 .badge-sep{width:1px;background:#cfc7b8;align-self:stretch}
 
 /* usp strip */
@@ -133,6 +135,7 @@ form.lead-form{background:var(--white);border:1px solid var(--sand);padding:20px
 .about p{margin-bottom:14px}
 
 /* werkgebied */
+.swipe{display:none;font-size:14px;color:var(--taupe);margin-top:10px}
 .areas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px}
 .area b{font-family:"Playfair Display",serif;color:var(--ink);display:block;font-size:18px;margin-bottom:4px}
 .area span{font-size:15px;line-height:1.45;display:block}
@@ -165,7 +168,7 @@ details p{margin-top:10px;font-size:17px}
 .sticky .btn{flex:1;min-height:48px;font-size:16px}
 .sticky .call{flex:none;width:52px;padding:0}
 
-.demo-bar{background:var(--beige);color:var(--ink);font-size:14px;text-align:center;padding:6px 12px}
+.demo-bar{background:var(--beige);color:var(--ink);font-size:13px;text-align:center;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @media (max-width:1100px){
   nav{display:none}
@@ -184,11 +187,12 @@ details p{margin-top:10px;font-size:17px}
   .mobile-nav.open{display:grid;gap:4px;padding:10px 20px 18px;border-top:1px solid var(--sand)}
   .mobile-nav a{text-decoration:none;padding:8px 0;font-size:18px}
   .hero-grid{grid-template-columns:1fr;min-height:0}
-  .hero-photo{display:none}
+  .hero-photo{display:block;height:165px;background-position:50% 13%;position:relative}
+  .photo-pill{display:flex}
+  .hero .eyebrow{display:none}
   .hero-text{padding:20px 20px 30px;max-width:none}
-  .hero h1{font-size:31px;margin-bottom:12px}
+  .hero h1{font-size:28px;margin-bottom:8px}
   .hero .sub{font-size:17px;margin-bottom:16px;line-height:1.4}
-  .avatar{display:block}
   .eyebrow{font-size:12px;margin-bottom:6px}
   form.lead-form{padding:14px;gap:8px}
   #waardebepaling label{display:none}
@@ -198,17 +202,30 @@ details p{margin-top:10px;font-size:17px}
   .badge{font-size:12px;gap:5px}
   .badge b{font-size:17px}
   .badge b.sm{font-size:12.5px}
-  .demo-bar{font-size:12px}
-  .hero-text{padding-top:16px}
+  .demo-bar{font-size:11.5px}
+  .hero-text{padding-top:14px;padding-bottom:22px}
   .stars{font-size:11px}
   .usp-grid{grid-template-columns:1fr 1fr;gap:16px}
   .usp span{display:none}
-  .cards,.reviews,.listings,.steps,.about,.final{grid-template-columns:1fr}
+  .cards,.steps,.about,.final{grid-template-columns:1fr}
+  .reviews,.listings{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scrollbar-width:none}
+  .reviews::-webkit-scrollbar,.listings::-webkit-scrollbar{display:none}
+  .review,.listing{flex:0 0 84%;scroll-snap-align:center}
+  .review p{font-size:16px}
+  .swipe{display:block}
   .card{grid-template-columns:1fr}
-  .card img{min-height:0;aspect-ratio:16/10}
+  .card img{min-height:0;aspect-ratio:2/1;object-position:center 30%}
+  .card-body{gap:8px}
+  .steps{gap:14px;margin-top:18px}
+  .step{padding-top:10px}
+  .about img{aspect-ratio:4/3;object-fit:cover}
+  .final ul{margin:12px 0 16px}
   .card-body{padding:22px}
   .card-body .btn{align-self:stretch}
-  .areas{grid-template-columns:1fr 1fr}
+  .areas{display:flex;flex-wrap:wrap;gap:8px}
+  .area{background:var(--white);border:1px solid #cfc7b8;padding:6px 12px;border-radius:999px}
+  .area b{font-size:15px;margin:0}
+  .area span{display:none}
   .about{gap:24px}
   .foot-grid{grid-template-columns:1fr 1fr}
   .sticky{display:flex}
@@ -219,7 +236,7 @@ details p{margin-top:10px;font-size:17px}
 </head>
 <body>
 
-<div class="demo-bar">Voorbeeldontwerp van De Websitechef voor HN Vastgoed. Formulieren en links zijn nog niet actief.</div>
+<div class="demo-bar">Voorbeeldontwerp door De Websitechef · formulieren nog niet actief</div>
 
 <header>
   <div class="wrap head">
@@ -254,7 +271,7 @@ details p{margin-top:10px;font-size:17px}
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-grid">
-    <div class="hero-photo" role="img" aria-label="Hediyeh Notash, makelaar en oprichter van HN Vastgoed"></div>
+    <div class="hero-photo" role="img" aria-label="Hediyeh Notash, makelaar en oprichter van HN Vastgoed"><span class="photo-pill"><b>9,9</b> <span class="stars">★★★★★</span> 29 reviews</span></div>
     <div class="hero-text">
       <p class="eyebrow">Makelaar in Groot Amsterdam</p>
       <h1>Je huis verkopen met één vaste makelaar, van begin tot sleutel</h1>
@@ -344,6 +361,7 @@ details p{margin-top:10px;font-size:17px}
         <footer><b>Monika Whitehouse</b>kocht haar eerste huis in Nederland</footer>
       </blockquote>
     </div>
+    <p class="swipe">Swipe voor meer reviews →</p>
     <div class="labels">
       <span>Lid van Vastgoed Nederland</span><span class="dot">·</span><span>MMCEPI European Real Estate Quality Label 2026</span><span class="dot">·</span><a class="link" href="#reviews">Lees alle reviews</a>
     </div>
@@ -366,6 +384,7 @@ details p{margin-top:10px;font-size:17px}
       <a class="listing" href="#aanbod"><img src="img/ruys.jpg" alt="Ruys de Beerenbrouckstraat 45, Amsterdam" loading="lazy"><div><small>Amsterdam</small><h3>Ruys de Beerenbrouckstraat 45</h3><span class="price">€ 365.000 k.k.</span></div></a>
       <a class="listing" href="#aanbod"><img src="img/krombek.jpg" alt="Krombekstraat 93, Amsterdam" loading="lazy"><div><small>Amsterdam</small><h3>Krombekstraat 93</h3><span class="price">€ 660.000 k.k.</span></div></a>
     </div>
+    <p class="swipe">Swipe voor meer woningen →</p>
   </div>
 </section>
 
@@ -410,7 +429,7 @@ details p{margin-top:10px;font-size:17px}
       <div class="area"><b>Haarlem en omgeving</b><span>Haarlem, Heemstede, Velsen, Beverwijk en Heemskerk</span></div>
       <div class="area"><b>Alkmaar en omgeving</b><span>Alkmaar, Heiloo, Castricum en Dijk en Waard</span></div>
     </div>
-    <p class="note">Woon je net buiten deze plaatsen? Bel ons gerust, dan kijken we wat we voor je kunnen doen.</p>
+    <p class="note">Ook in Purmerend, Edam-Volendam, Zaandam, Haarlem, Heemstede, Alkmaar, Heiloo en de plaatsen eromheen. Woon je net buiten deze plaatsen? Bel ons gerust, dan kijken we wat we voor je kunnen doen.</p>
   </div>
 </section>
 
