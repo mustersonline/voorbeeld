@@ -3,290 +3,286 @@
 <head>
 <meta charset="utf-8">
 <title>Strandrestaurant Camperduin | Prince George</title>
-<meta name="description" content="Lunchen en borrelen op het strand van Camperduin, achter glas en met vrij zicht op de Noordzee. Reserveer je tafel bij Beach Restaurant Prince George.">
-<link rel="icon" href="img/logo.png">
+<meta name="description" content="Lunch en borrel op palen boven het strand van Camperduin, bij de open haard en met zicht op de Noordzee. Reserveer je tafel bij Prince George.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--zee:#365a4e;--diep:#365a4e;--schuim:#b3d8d1;--mist:#f7eee1;--goud:#d2a556;--ink:#365a4e;--zacht:#365a4e}
+:root{color-scheme:light;--groen:#365a4e;--schuim:#b3d8d1;--zand:#f7eee1;--goud:#d2a556;--lucht:#e0e8f3;--rand:max(5vw,20px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,dl,dd,blockquote,figure{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--groen);font:18px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
 ul{list-style:none}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(40px,5.2vw,72px)}
-h2{font-size:clamp(32px,3.8vw,52px)}
-h3{font-size:24px;font-weight:500;line-height:1.2}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,60px)}
+h3{font-size:clamp(26px,2.5vw,36px)}
 img{display:block;width:100%;height:100%;object-fit:cover}
-a{color:inherit}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--goud);outline-offset:3px}
-.w{max-width:1240px;margin-inline:auto}
-.band{padding:clamp(56px,7vw,104px) max(5vw,20px);position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--goud);color:#1d1a10;font:500 17px/1.2 Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:0;border-radius:99px;background:var(--goud);color:#1f1a0e;font:500 18px/1.2 Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
 .btn:hover{background:#dfb76f}
-.lnk{font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
-.lnk:hover{text-decoration-thickness:2px}
+.lnk{font-weight:500}
+section{padding:clamp(64px,8vw,128px) var(--rand);position:relative}
 
-.kerst{background:var(--goud);color:#1d1a10;text-align:center;padding:9px 20px;font-size:16px}
-header{position:sticky;top:0;z-index:20;background:#fff;padding:0 max(5vw,20px)}
-header .w{display:flex;align-items:center;gap:30px;height:76px}
-.logo{display:flex;align-items:center;gap:12px;font:600 21px/1 "Playfair Display",Georgia,serif;text-decoration:none;margin-right:auto}
-.logo img{width:54px;height:54px}
-nav{display:flex;gap:26px}
-nav a{text-decoration:none;padding:10px 0}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-
+header{position:sticky;top:0;z-index:20;background:var(--lucht);padding:0 var(--rand);display:flex;align-items:center;gap:30px;height:80px;transition:background .25s,box-shadow .25s}
+header.vast{background:#fff;box-shadow:0 1px 0 #365a4e2e}
+.logo{display:flex;align-items:center;gap:12px;font:600 22px/1 "Playfair Display",Georgia,serif;text-decoration:none;margin-right:auto}
+.logo img{width:56px;height:56px;border-radius:50%}
+nav{display:flex;gap:28px}
+nav a,.menu a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+header .btn{min-height:46px}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;cursor:pointer;padding:11px 4px;font-weight:500}
 .menu summary::-webkit-details-marker{display:none}
-.menu div{position:absolute;right:0;top:54px;width:260px;background:#fff;box-shadow:0 10px 30px #0003;border-radius:6px;padding:10px 20px}
-.menu a{display:block;padding:11px 0;text-decoration:none}
-.hero{background:var(--zee);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(760px,calc(100vh - 118px))}
-.hero .t{padding:clamp(40px,5vw,80px) clamp(24px,4vw,64px) clamp(40px,5vw,80px) max(5vw,20px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center;gap:24px}
-.hero .waar{font-weight:500;color:var(--schuim);margin-bottom:-14px}
-.hero p{font-size:20px;max-width:32em;color:#dcebe8}
-.hero figure{position:relative;min-height:340px}
-.hero figure img{position:absolute;inset:0;object-position:50% 22%}
-.score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;text-decoration:none}
-.score:hover b+span{text-decoration:underline}
-.sterren{--p:86%;font-size:21px;line-height:1;letter-spacing:2px;background:linear-gradient(90deg,var(--goud) var(--p),#ffffff4d var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
-form.boek{background:#fff;color:var(--ink);border-radius:6px;padding:16px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:12px;align-items:end;max-width:600px}
-label{display:block;font-size:15px;color:var(--zacht)}
-select,input{width:100%;height:50px;margin-top:4px;padding:0 12px;border:1px solid #a9bfbc;border-radius:4px;background:#fff;color:var(--ink);font:17px Jost,system-ui,sans-serif}
-.klein{font-size:15px!important}
+.menu div{position:absolute;right:0;top:56px;width:270px;background:#fff;box-shadow:0 10px 30px #0003;border-radius:8px;padding:10px 20px}
+.menu a{display:block;padding:11px 0}
 
-.bewijs .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
-blockquote{font:500 clamp(32px,4.2vw,58px)/1.12 "Playfair Display",Georgia,serif;text-wrap:balance}
-.bron{margin-top:22px;color:var(--zacht)}
-.cijfer{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
-.cijfer b{font:500 88px/1 "Playfair Display",Georgia,serif}
-.balk{display:grid;grid-template-columns:5.2em 1fr 2.4em;gap:12px;align-items:center;padding:5px 0}
-.balk i{display:block;height:12px;background:var(--mist)}
-.balk i::before{content:"";display:block;height:100%;width:var(--v);background:#33879e}
-.balk span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hero{background:var(--lucht);padding-block:clamp(14px,2vw,32px) 34px;min-height:clamp(700px,calc(100vh - 80px),980px);display:flex;flex-direction:column}
+.hero .t{position:relative;z-index:2;display:grid;gap:10px}
+.waar{font-weight:500}
+h1{font-size:clamp(46px,min(7.2vw,12.5vh),108px);line-height:.98;letter-spacing:-.015em}
+h1 span{display:block}
+.hero .t p.sub{font-size:21px;line-height:1.5;margin-top:8px}
+.foto{display:block;position:absolute;inset:30% 0 0}
+.foto img{object-position:50% 78%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+.boek{background:#fff;border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:150px 220px auto 1fr;gap:16px;align-items:end;box-shadow:0 18px 50px #2436302e}
+.hero .boek{position:relative;z-index:3;margin-top:auto}
+label{display:block;font-size:16px}
+select,input{width:100%;height:52px;margin-top:4px;padding:0 14px;border:1px solid #365a4e73;border-radius:8px;background:#fff;color:var(--groen);font:18px Jost,system-ui,sans-serif}
+.score{display:flex;flex-direction:column;justify-self:end;text-align:right;text-decoration:none;line-height:1.35}
+.score:hover span:last-child{text-decoration:underline}
+.ster{font-size:22px;line-height:1.2;letter-spacing:2px;background:linear-gradient(90deg,#b9862f 86%,#365a4e40 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-.zon{background:linear-gradient(#2d6f80,#7fb0ab 48%,#f1cf94 70%);color:#fff;padding-bottom:0;overflow:hidden}
-.zon .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;position:relative;z-index:2;align-items:start}
-.zon p{font-size:19px;max-width:30em;margin-top:18px}
-.zon .tijd{text-align:right}
-.zon .tijd b{display:block;font:500 clamp(80px,12vw,168px)/.95 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}
-.zee{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(200px,24vw,340px);margin-top:-20px}
+.gast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(40px,7vw,110px);align-items:end}
+blockquote{font:italic 500 clamp(36px,5.2vw,76px)/1.08 "Playfair Display",Georgia,serif;text-wrap:balance}
+.gast div b{display:block;font:500 clamp(76px,9vw,128px)/.9 "Playfair Display",Georgia,serif;margin-bottom:16px}
+.gast .bij{margin-top:20px}
 
-.kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:36px}
-.kop p{max-width:34em;color:var(--zacht)}
-.eten{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
-.eten figure{display:flex;flex-direction:column}
-.eten img{height:clamp(260px,33vw,460px);border-radius:4px}
-figcaption{padding-top:14px}
-figcaption span{display:block;color:var(--zacht)}
+.dag{background:var(--zand)}
+.dag>h2{max-width:13em;margin-bottom:clamp(40px,5vw,72px)}
+.stap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:center}
+.stap+.stap{margin-top:clamp(48px,5vw,80px)}
+.stap img{border-radius:10px;aspect-ratio:3/2}
+.stap figure{grid-column:1/8}
+.stap div{grid-column:9/13;display:grid;gap:14px}
+.stap.om figure{grid-column:6/13;order:2}
+.stap.om div{grid-column:1/5}
+
+.zon{padding:0;color:#fff;background:#2a2226;min-height:min(78vh,740px);display:flex;align-items:flex-start}
+.zon>img{position:absolute;inset:0;object-position:50% 40%}
+.zon::after{content:"";position:absolute;inset:0;background:linear-gradient(#1d1722b3,#1d172233 48%,#1d172200)}
+.zon .t{position:relative;z-index:2;width:100%;padding:clamp(48px,6vw,88px) var(--rand);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px}
+.zon p{max-width:27em;margin-top:18px;font-size:20px}
+.klok span{display:block}
+.klok b{display:block;font:500 clamp(92px,15vw,220px)/.86 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+
+.kaart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.kaart figure{position:relative;padding:0 0 90px}
+.kaart figure img{border-radius:10px}
+.kaart figure img:first-child{aspect-ratio:4/5}
+.kaart figure img:last-child{position:absolute;right:-36px;bottom:0;width:46%;height:auto;aspect-ratio:1;border:8px solid #fff}
+.ger{margin:30px 0 26px}
+.ger li{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:13px 0;border-bottom:1px solid #365a4e33}
+.ger b{font:500 22px/1.3 "Playfair Display",Georgia,serif}
+.ger i{font-style:normal;font-variant-numeric:tabular-nums}
+.ger span{grid-column:1;font-size:16px}
+.klein{font-size:15px}
 
 .feest{background:var(--schuim)}
-.feest .kop p{color:var(--ink)}
-.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.drie a{background:#fff;border-radius:4px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.drie img{height:250px;transition:transform .4s}
-.drie a:hover img{transform:scale(1.03)}
-.drie div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1;background:#fff;position:relative}
-.drie div span:last-child{margin-top:auto;padding-top:8px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.feest .kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 60px;margin-bottom:44px}
+.feest .kop p{max-width:27em}
+.ras{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
+.ras a{position:relative;display:block;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;min-height:270px}
+.ras a:first-child{grid-row:1/3;min-height:560px}
+.ras img{position:absolute;inset:0;transition:transform .5s}
+.ras a:hover img{transform:scale(1.03)}
+.ras a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#16251fd9)}
+.ras div{position:absolute;z-index:2;left:26px;right:26px;bottom:22px}
+.ras span{text-decoration:underline;text-underline-offset:5px}
 
-.schip{background:var(--diep);color:#fff;padding:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.schip img{min-height:380px;max-height:640px}
-.schip .t{padding:clamp(48px,6vw,96px) max(5vw,20px) clamp(48px,6vw,96px) clamp(24px,5vw,80px);align-self:center;display:grid;gap:20px;justify-items:start}
-.schip p{color:#d5e5e2;max-width:32em}
+.schip{background:var(--groen);color:#fff;padding:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.schip>img{min-height:560px}
+.schip .t{padding:clamp(48px,6vw,100px) var(--rand) clamp(48px,6vw,100px) clamp(28px,5vw,80px);align-self:center;display:grid;gap:20px;justify-items:start}
 
-.prak .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px)}
+.prak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(40px,7vw,110px)}
 .prak h2{margin-bottom:26px}
-.uren li{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #d5e3e0;font-variant-numeric:tabular-nums}
-.uren .nu{background:var(--zee);color:#fff;border-radius:4px;border-color:transparent}
-.uren .dicht:not(.nu){color:var(--zacht)}
-dl{display:grid;gap:22px}
+.uren li{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #365a4e26;font-variant-numeric:tabular-nums}
+.uren .nu{background:var(--groen);color:#fff;border-radius:8px;border-color:transparent}
+dl{display:grid;gap:20px}
 dt{font-weight:600}
-.brief{background:var(--mist)}
-.brief .w{display:grid;grid-template-columns:1fr 1fr;gap:30px 60px;align-items:center}
-.brief form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
-footer{background:var(--diep);color:#d5e5e2;padding:48px max(5vw,20px) 110px}
-footer .w{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}
+
+.slot{padding:0;min-height:min(92vh,860px);display:flex;align-items:flex-end;justify-content:center;background:#5b4440;color:#fff}
+.slot>img{position:absolute;inset:0;object-position:58% 12%}
+.slot::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#2d1f1c00 45%,#2d1f1cb8)}
+.slot .t{position:relative;z-index:2;padding:clamp(48px,6vw,84px) 20px;display:grid;gap:26px;justify-items:center;text-align:center}
+.slot .boek{grid-template-columns:130px 200px auto;text-align:left;color:var(--groen)}
+footer{background:var(--groen);color:#fff;padding:52px var(--rand) 56px;display:flex;flex-wrap:wrap;gap:26px 60px;justify-content:space-between}
 footer a{display:block;padding:5px 0;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer b{color:#fff;font-weight:500}
+footer .vb{width:100%;font-size:16px}
 .plak{display:none}
 
 
-@media(max-width:900px){
- nav{display:none}
- .hero,.bewijs .w,.zon .w,.schip,.prak .w,.brief .w{grid-template-columns:minmax(0,1fr)}
- .hero{min-height:0}
- .hero .t{padding-block:26px 32px;gap:18px}
- .hero .waar{margin-bottom:-8px}
- .menu{display:block}
- .hero figure img{object-position:50% 16%}
- .hero .t,.schip .t{padding-inline:max(5vw,20px)}
- .zon .tijd{text-align:left}
- .drie{grid-template-columns:minmax(0,1fr)}
- .eten{grid-template-columns:1fr 1fr}
- .eten figure:first-child{grid-column:1/-1}
+@media(max-width:1000px){
+ nav{display:none}.menu{display:block}
+ .boek{grid-template-columns:1fr 1.3fr auto}
+ .score{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-self:start;text-align:left}
 }
-@media(max-width:600px){
- h1{font-size:36px}
- .hero p{font-size:18px}
- .kerst span{display:none}
- header .w{height:64px;gap:12px}
- form.boek{grid-template-columns:1fr 1.25fr}
- form.boek .btn{grid-column:1/-1}
+@media(max-width:800px){
+ body{font-size:17px}
+ section{padding-block:64px}
+ header{height:66px;gap:14px}.logo img{width:48px;height:48px}.logo{font-size:20px}
  header .btn{display:none}
- .plak.aan{display:flex;position:fixed;inset:auto 0 0 0;z-index:30;background:#fff;padding:10px 16px;gap:10px;box-shadow:0 -2px 14px #0f2f3033}
+ .hero{padding:12px 20px 20px;min-height:max(590px,calc(100svh - 66px))}
+ .hero .t{gap:6px}
+ h1{font-size:clamp(38px,11.4vw,72px)}
+ .hero .t p.sub{font-size:18px;margin-top:4px}
+ .hero .boek{padding:14px 16px 16px;gap:10px 12px}
+ .hero{background:linear-gradient(var(--lucht) 60%,#fff 60%)}
+ .foto{inset:180px 0 165px}
+ .foto img{object-position:22% 60%}
+ .gast,.kaart,.schip,.prak{grid-template-columns:minmax(0,1fr)}
+ .stap{display:block}
+ .stap div{margin-top:20px;gap:8px}
+ .zon{min-height:620px}
+ .kaart figure{order:2;padding-bottom:50px}
+ .kaart figure img:first-child{aspect-ratio:1}
+ .kaart figure img:last-child{right:0}
+ .ras{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ .ras a:first-child{grid-row:auto;min-height:360px}
+ .schip>img{min-height:300px;max-height:380px}
+ .schip .t{padding-inline:20px}
+ footer{padding-bottom:110px}
+ .plak.aan{display:flex;position:fixed;inset:auto 0 0;z-index:30;background:#fff;padding:10px 16px;gap:10px;box-shadow:0 -2px 14px #0f2f3033}
  .plak .btn{flex:1;padding-inline:12px}
- .plak .bel{background:var(--mist);color:var(--ink);flex:none}
- .brief form{grid-template-columns:1fr}
+ .plak .bel{background:var(--zand);color:var(--groen);flex:none;padding-inline:22px}
+}
+@media(max-width:560px){
+ .boek,.slot .boek{grid-template-columns:1fr 1.35fr}
+ .boek .btn{grid-column:1/-1}
+ .slot .boek{width:calc(100vw - 40px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
-
-<div class="kerst">Kerst aan Zee<span>: brunch of lunch op het strand</span>. <a class="lnk" href="https://bookings.zenchef.com/results?rid=377002&lang=nl">Bekijk welke tafels nog vrij zijn</a></div>
-<header><div class="w">
+<body id="top">
+<header>
   <a class="logo" href="#top"><img src="img/logo.png" alt="">Prince George</a>
-  <nav aria-label="Hoofdmenu"><a href="#eten">Eten en drinken</a><a href="#feest">Feesten en vergaderen</a><a href="#verhaal">Ons verhaal</a><a href="#praktisch">Openingstijden en route</a></nav>
-  <details class="menu"><summary>Menu</summary><div><a href="#eten">Eten en drinken</a><a href="#feest">Feesten en vergaderen</a><a href="#verhaal">Ons verhaal</a><a href="#praktisch">Openingstijden en route</a></div></details>
+  <nav aria-label="Hoofdmenu"><a href="#kaart">Menukaart</a><a href="#feest">Feesten en vergaderen</a><a href="#verhaal">Ons verhaal</a><a href="#praktisch">Openingstijden en route</a></nav>
+  <details class="menu"><summary>Menu</summary><div><a href="#kaart">Menukaart</a><a href="#feest">Feesten en vergaderen</a><a href="#verhaal">Ons verhaal</a><a href="#praktisch">Openingstijden en route</a></div></details>
   <a class="btn" href="#boek">Reserveren</a>
-</div></header>
+</header>
 
-<main id="top">
+<main>
 <section class="hero">
   <div class="t">
     <p class="waar">Strandrestaurant in Camperduin</p>
-    <h1>Lunchen en borrelen aan zee</h1>
-    <p>Achter glas, uit de wind en met vrij zicht op de Noordzee.</p>
-    <form class="boek" id="boek">
-      <label for="pax">Personen<select id="pax"></select></label>
-      <label for="dag">Dag<input id="dag" type="date" required></label>
-      <button class="btn">Bekijk vrije tafels</button>
-    </form>
-    <a class="score" href="#reviews"><span class="sterren" aria-hidden="true">★★★★★</span><b>4,3 op Google</b><span>uit 801 reviews</span></a>
-    <p class="klein" id="status">Met meer dan 9 personen? Bel <a href="tel:+31881811888">088 181 1888</a>.</p>
+    <h1><span>Eerst uitwaaien,</span> <span>dan aanschuiven</span></h1>
+    <p class="sub">Lunch en borrel op het strand, bij de open haard en met zicht op zee.</p>
   </div>
-  <figure><img src="img/dsc00623.jpg" alt="Lachende gast met een biertje in de zon op het strand" fetchpriority="high"></figure>
+  <picture class="foto"><source media="(max-width:800px)" srcset="img/paviljoen-m.jpg"><img src="img/paviljoen.jpg" alt="Het paviljoen op palen boven de branding, gezien vanaf het duin" fetchpriority="high"></picture>
+  <form class="boek" id="boek">
+    <label for="pax">Personen<select id="pax"></select></label>
+    <label for="dag">Dag<input id="dag" type="date" required></label>
+    <button class="btn">Bekijk vrije tafels</button>
+    <a class="score" href="#gast"><span class="ster" aria-hidden="true">★★★★★</span><span><b>4,3</b> uit 801 Google-reviews</span></a>
+  </form>
 </section>
 
-<section class="bewijs band" id="reviews">
-  <div class="w">
-    <div>
-      <blockquote>“Wij zaten heerlijk achter het windscherm in de zon.”</blockquote>
-      <p class="bron">Gast op Google, 5 sterren, voorjaar 2026</p>
-    </div>
-    <div>
-      <div class="cijfer"><b>4,3</b><span>83% van de 801 reviews op Google geeft 4 of 5 sterren</span></div>
-      <div id="balken"></div>
-      <p class="bron klein">Google-reviews, stand 21 december 2026</p>
-    </div>
-  </div>
+<section class="gast" id="gast">
+  <div><blockquote>“Wij zaten heerlijk achter het windscherm in de zon.”</blockquote><p class="bij">Gast op Google, 5 sterren, voorjaar 2026</p></div>
+  <div><b>83%</b><p>van de 801 Google-reviews geeft 4 of 5 sterren. Gemiddeld een 4,3.</p><p class="klein bij">Stand 21 december 2026. <a href="https://www.google.com/maps/search/?api=1&query=Beach+Restaurant+Prince+George+Camperduin">Lees ze op Google</a></p></div>
 </section>
 
-<section class="zon band">
-  <div class="w">
-    <div><h2>Vanavond zakt de zon hier in zee</h2><p id="zontekst"></p></div>
-    <div class="tijd"><span id="zondag">Zonsondergang vandaag</span><b id="zontijd"></b></div>
-  </div>
-  <svg class="zee" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d8f94"/><stop offset="1" stop-color="#17403f"/></linearGradient>
-      <clipPath id="lucht"><rect width="1440" height="170"/></clipPath>
-    </defs>
-    <g clip-path="url(#lucht)"><circle cx="980" cy="165" r="104" fill="#fbe3a9"/><circle cx="980" cy="165" r="78" fill="#fff4d2"/></g>
-    <rect y="170" width="1440" height="170" fill="url(#g1)"/>
-    <g fill="#fbe3a9"><rect x="884" y="176" width="192" height="5" rx="2"/><rect x="906" y="191" width="150" height="5" rx="2"/><rect x="890" y="209" width="120" height="6" rx="3"/><rect x="946" y="230" width="104" height="6" rx="3"/><rect x="926" y="254" width="72" height="7" rx="3"/></g>
-    <g fill="#0f2f30"><path d="M150 132 L250 84 L350 132 Z"/><path d="M350 112 H600 V120 H350 Z"/><path d="M168 132 H176 V186 H168Z M244 100 H250 V186 H244Z M324 132 H332 V186 H324Z M410 116 H415 V186 H410Z M470 116 H475 V186 H470Z M530 116 H535 V186 H530Z M592 116 H598 V186 H592Z"/><path d="M110 184 H650 V197 H110Z"/><path d="M130 196h9v84h-9z M200 196h9v88h-9z M270 196h9v92h-9z M340 196h9v94h-9z M410 196h9v96h-9z M480 196h9v98h-9z M550 196h9v98h-9z M620 196h9v98h-9z"/></g>
-    <g fill="#f5cf85"><path d="M176 134 H244 V184 H176Z M250 134 H324 V184 H250Z"/><path d="M332 122 H410 V184 H332Z M415 122 H470 V184 H415Z M475 122 H530 V184 H475Z M535 122 H592 V184 H535Z" opacity=".75"/></g>
-    <path d="M0 262 C240 250 430 282 700 298 C960 314 1200 322 1440 326 V340 H0Z" fill="#fff"/>
-  </svg>
+<section class="dag">
+  <h2 id="dagkop">Zo ziet een goede stranddag eruit</h2>
+  <article class="stap"><figure><img loading="lazy" src="img/gezin.jpg" alt="Gezin met dikke jassen in de vloedlijn"></figure><div><h3>Eerst even naar de vloedlijn</h3><p>Laarzen aan, jas dicht en kijken wie het verst durft. Honger krijg je vanzelf.</p></div></article>
+  <article class="stap om"><figure><img loading="lazy" src="img/haard.jpg" alt="Twee gasten op een leren bank bij de brandende open haard"></figure><div><h3>Daarna de bank bij de haard</h3><p>Handen om een kop koffie of iets sterkers. Buiten waait het, binnen brandt het vuur.</p></div></article>
 </section>
 
-<section class="band" id="eten">
-  <div class="w">
-    <div class="kop"><h2>De hele dag door iets lekkers</h2><p>Van een kop koffie na het uitwaaien tot een lange lunch. De keuken is open tot 17.00 uur.</p></div>
-    <div class="eten">
-      <figure><img loading="lazy" src="img/dsc05185-2.jpg" alt="Plank met nacho's en sausjes" style="object-position:30% 50%"><figcaption><h3>Borrelen</h3><span>Een plank in het midden en iedereen pakt mee.</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/dsc05285.jpg" alt="Rijk belegd broodje op een bord"><figcaption><h3>Lunch</h3><span>Broodjes, soep en salades.</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/princegeorge-1208.jpg" alt="Bier wordt vers getapt"><figcaption><h3>Drinken</h3><span>Bier van de tap, wijn en cocktails.</span></figcaption></figure>
-    </div>
-    <p style="margin-top:32px"><a class="lnk" href="https://princegeorge.nl/menu/">Bekijk de hele kaart met prijzen</a></p>
+<section class="zon">
+  <img loading="lazy" src="img/zon.jpg" alt="Felrode zonsondergang boven de Noordzee">
+  <div class="t"><div><h2>En dan zakt de zon in zee</h2><p id="zontekst"></p></div><div class="klok"><span>Zonsondergang vandaag</span><b id="zontijd"></b></div></div>
+</section>
+
+<section class="kaart" id="kaart">
+  <figure><img loading="lazy" src="img/tafel.jpg" alt="Drie vriendinnen delen gerechten aan tafel" style="object-position:56% 50%"><img loading="lazy" src="img/broodje.jpg" alt="Tosti in stukken met chips en salade"></figure>
+  <div>
+    <h2>Voor kleine trek en grote honger</h2>
+    <ul class="ger" id="ger"></ul>
+    <p><a class="lnk" href="https://princegeorge.nl/wp-content/uploads/2026/06/Menukaart_Food_Zomer_v3_LossePagina_6-gecombineerd.pdf">Bekijk de hele kaart</a></p>
+    <p class="klein" style="margin-top:10px">Selectie van de kaart van juni 2026. De keuken is open tot 17.00 uur.</p>
   </div>
 </section>
 
-<section class="feest band" id="feest">
-  <div class="w">
-    <div class="kop"><h2>Jij nodigt uit, wij regelen het strand</h2><p>Vertel ons met hoeveel mensen je komt en wat je viert. Dan denken we mee over ruimte, eten en drinken.</p></div>
-    <div class="drie">
-      <a href="https://princegeorge.nl/events/bedrijfsfeesten/"><img loading="lazy" src="img/dsc03767.jpg" alt="Juichende collega's op een bedrijfsfeest"><div><h3>Bedrijfsfeest</h3><span>Een avond waar het maandag nog over gaat.</span><span>Plan een bedrijfsfeest</span></div></a>
-      <a href="https://princegeorge.nl/events/trouwen/"><img loading="lazy" src="img/dsc03680.jpg" alt="Vier vrienden met een drankje op het strand"><div><h3>Trouwen</h3><span>Ja zeggen met de zee op de achtergrond.</span><span>Bekijk trouwen aan zee</span></div></a>
-      <a href="https://princegeorge.nl/events/vergaderingen/"><img loading="lazy" src="img/dsc00998.jpg" alt="Lichte zaal met houten wand en witte stoelen"><div><h3>Vergaderen</h3><span>Frisse lucht in de pauze, frisse ideeën aan tafel.</span><span>Bekijk de vergaderruimte</span></div></a>
-    </div>
+<section class="feest" id="feest">
+  <div class="kop"><h2>Jij nodigt uit, wij regelen het strand</h2><p>Vertel met hoeveel mensen je komt en wat je viert. Dan denken we mee over ruimte, eten en drinken.</p></div>
+  <div class="ras">
+    <a href="https://princegeorge.nl/events/bedrijfsfeesten/"><img loading="lazy" src="img/feest.jpg" alt="Volle zaal met ballonnen en podiumlicht"><div><h3>Feesten</h3><span>Plan een feest</span></div></a>
+    <a href="https://princegeorge.nl/events/vergaderingen/"><img loading="lazy" src="img/vergader.jpg" alt="Vergaderruimte met lange tafel en uitzicht op het duin"><div><h3>Vergaderen</h3><span>Bekijk de ruimte</span></div></a>
+    <a href="https://princegeorge.nl/events/trouwen/"><img loading="lazy" src="img/dsc03680.jpg" alt="Vier vrienden met een drankje op het strand"><div><h3>Trouwen</h3><span>Trouw aan zee</span></div></a>
   </div>
 </section>
 
 <section class="schip" id="verhaal">
-  <img loading="lazy" src="img/princegeorge-1249.jpg" alt="Ruiter met twee paarden langs de vloedlijn">
+  <img loading="lazy" src="img/drone.jpg" alt="Het paviljoen vanuit de lucht, tussen duin en zee">
   <div class="t">
     <h2>Genoemd naar het slagschip onder het zand</h2>
-    <p>HMS Prince George voer in de Eerste Wereldoorlog voor de Britse Royal Navy. Bij de berging sloeg een storm toe voor de kust van Camperduin. Ruim honderd jaar later ligt het wrak er nog steeds, ergens ter hoogte van pier 24.</p>
+    <p>Na de Eerste Wereldoorlog moest HMS Prince George worden geborgen. Een zware storm besliste anders. Ruim honderd jaar later ligt het wrak nog steeds voor de kust van Camperduin, ergens ter hoogte van pier 24.</p>
     <p>Met wat geluk zie je vanaf hier zeehonden, en soms zelfs het noorderlicht.</p>
     <a class="lnk" href="https://princegeorge.nl/over-prince-george/locatie/">Lees het hele verhaal</a>
   </div>
 </section>
 
-<section class="prak band" id="praktisch">
-  <div class="w">
-    <div><h2>Wanneer we open zijn</h2><ul class="uren" id="uren"></ul><p class="bron klein">Rond de feestdagen kunnen de tijden afwijken. In het reserveringssysteem zie je welke dagen open zijn.</p></div>
-    <div><h2>Zo kom je er</h2>
-      <dl>
-        <div><dt>Adres</dt><dd>Strand Camperduin 10, Schoorl. <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Beach+Restaurant+Prince+George+Camperduin">Open de route</a></dd></div>
-        <div><dt>Parkeren</dt><dd>Bij Hoeve Camperduin. Vanaf daar wandel je naar het strand.</dd></div>
-        <div><dt>Toegankelijkheid</dt><dd>Het restaurant is rolstoeltoegankelijk en heeft een ruim invalidetoilet.</dd></div>
-        <div><dt>Strandweer checken</dt><dd>Kijk eerst even mee via de <a class="lnk" href="https://www.youtube.com/watch?v=nNnyHeIZlTE">livestream vanaf het paviljoen</a>.</dd></div>
-        <div><dt>Vragen</dt><dd><a class="lnk" href="tel:+31881811888">088 181 1888</a> of <a class="lnk" href="mailto:info@princegeorge.nl">info@princegeorge.nl</a></dd></div>
-      </dl>
-    </div>
+<section class="prak" id="praktisch">
+  <div><h2>Wanneer we open zijn</h2><ul class="uren" id="uren"></ul><p class="klein" style="margin-top:16px">Rond de feestdagen kunnen de tijden afwijken. Bij het reserveren zie je welke dagen open zijn.</p></div>
+  <div><h2>Zo kom je er</h2>
+    <dl>
+      <div><dt>Adres</dt><dd>Strand Camperduin 10, Schoorl. <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Beach+Restaurant+Prince+George+Camperduin">Open de route</a></dd></div>
+      <div><dt>Parkeren</dt><dd>Bij Hoeve Camperduin. Vanaf daar wandel je naar het strand.</dd></div>
+      <div><dt>Toegankelijkheid</dt><dd>Rolstoeltoegankelijk, met een ruim invalidetoilet.</dd></div>
+      <div><dt>Meer dan 9 personen of een vraag</dt><dd>Bel <a class="lnk" href="tel:+31881811888">088 181 1888</a> of mail <a class="lnk" href="mailto:info@princegeorge.nl">info@princegeorge.nl</a></dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="brief band">
-  <div class="w">
-    <div><h2>Als eerste een plek bij onze events</h2><p style="margin-top:14px">Je krijgt een mail als er een event of actie is. Verder niet.</p></div>
-    <form id="nb"><label for="mail">E-mailadres<input id="mail" type="email" required autocomplete="email"></label><button class="btn">Houd me op de hoogte</button><p class="klein" id="nbok" role="status" style="grid-column:1/-1"></p></form>
-  </div>
+<section class="slot">
+  <img loading="lazy" src="img/raam.jpg" alt="Stel kijkt vanaf het terras uit over zee">
+  <div class="t"><h2>Wanneer schuif je aan?</h2>
+  <form class="boek"><label for="pax2">Personen<select id="pax2"></select></label><label for="dag2">Dag<input id="dag2" type="date" required></label><button class="btn">Bekijk vrije tafels</button></form></div>
 </section>
 </main>
 
-<footer><div class="w">
-  <div><b>Beach Restaurant Prince George</b><br>Strand Camperduin 10<br>1871 GH Schoorl</div>
-  <div><a href="#eten">Eten en drinken</a><a href="#feest">Feesten en vergaderen</a><a href="#praktisch">Openingstijden en route</a></div>
+<footer>
+  <div>Beach Restaurant Prince George<br>Strand Camperduin 10<br>1871 GH Schoorl</div>
+  <div><a href="#kaart">Menukaart</a><a href="#feest">Feesten en vergaderen</a><a href="#praktisch">Openingstijden en route</a></div>
   <div><a href="https://princegeorge.nl/over-prince-george/werken-bij/">Werken bij</a><a href="https://www.instagram.com/beach.restaurant.prince.george/">Instagram</a><a href="https://www.facebook.com/BeachRestaurantPrinceGeorge">Facebook</a></div>
   <div><a href="https://princegeorge.nl/de/">Deutsch</a><a href="https://princegeorge.nl/en/">English</a></div>
-  <div style="width:100%">Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van Prince George.</div>
-</div></footer>
+  <div class="vb">Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van Prince George.</div>
+</footer>
 <div class="plak"><a class="btn bel" href="tel:+31881811888">Bellen</a><a class="btn" href="#boek">Tafel reserveren</a></div>
 
 <script>{
 const $=s=>document.getElementById(s), nu=new Date(), p2=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-const dagen=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'], dicht=[2,3];
-const isDicht=dicht.includes(nu.getDay());
+const vandaag=nu.getFullYear()+'-'+p2(nu.getMonth()+1)+'-'+p2(nu.getDate()), dicht=[2,3];
+const dagen=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 
-$('pax').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}"${n===2?' selected':''}>${n}</option>`).join('');
-$('dag').min=$('dag').value=iso(nu);
-$('boek').onsubmit=e=>{e.preventDefault();
-  window.open('https://bookings.zenchef.com/results?rid=377002&lang=nl&pax='+$('pax').value+'&day='+$('dag').value,'_blank','noopener')};
+document.querySelectorAll('.boek').forEach(f=>{const s=f.querySelector('select'),d=f.querySelector('input');
+  s.innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}"${n===2?' selected':''}>${n}</option>`).join('');
+  d.min=d.value=vandaag;
+  f.onsubmit=e=>{e.preventDefault();window.open('https://bookings.zenchef.com/results?rid=377002&lang=nl&pax='+s.value+'&day='+d.value,'_blank','noopener')}});
 
-$('balken').innerHTML=[['5 sterren',480],['4 sterren',185],['3 sterren',49],['2 sterren',41],['1 ster',46]]
-  .map(([t,n])=>`<div class="balk"><span>${t}</span><i style="--v:${n/480*100}%"></i><span>${n}</span></div>`).join('');
+$('ger').innerHTML=[['Tomatensoep','groene olie, bosui, brood','8,95'],['Kroketten op brood','2 stuks, met mosterd','10,95'],['Eggs Benedict','brioche, avocado, ham of zalm','15,95'],['Kippendijsaté','friet, atjar, kroepoek, salade','23,95'],['Sliptong','friet, salade, remoulade','28,95'],['Bittergarnituur','12 stuks, bijhorende sausjes','14,95'],['Kindermenu','friet met kroket, frikandel of kipnuggets','9,95']]
+  .map(([a,b,c])=>`<li><b>${a}</b><i>€ ${c}</i><span>${b}</span></li>`).join('');
 
-$('uren').innerHTML=[1,2,3,4,5,6,0].map(d=>{const x=dicht.includes(d);
-  return `<li class="${x?'dicht':''}${d===nu.getDay()?' nu':''}"><span>${dagen[d]}${d===nu.getDay()?' (vandaag)':''}</span><span>${x?'Gesloten':'10.00 – 18.00'}</span></li>`}).join('');
+$('uren').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li${d===nu.getDay()?' class="nu"':''}><span>${dagen[d]}${d===nu.getDay()?' (vandaag)':''}</span><span>${dicht.includes(d)?'Gesloten':'10.00 – 18.00'}</span></li>`).join('');
+if([9,10,11,0,1,2].includes(nu.getMonth()))$('dagkop').textContent+=', ook in '+nu.toLocaleDateString('nl-NL',{month:'long'});
 
 // zonsondergang voor Camperduin (NOAA-benadering)
 const zon=d=>{const r=Math.PI/180,lat=52.7265,lon=4.6427,
@@ -298,16 +294,15 @@ const zon=d=>{const r=Math.PI/180,lat=52.7265,lon=4.6427,
   return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())+(720-4*(lon-h)-eq)*6e4)};
 const t=zon(nu).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}), m=+t.slice(0,2)*60+ +t.slice(3);
 $('zontijd').textContent=t.replace(':','.');
-$('zontekst').textContent=isDicht?'Vandaag zijn we dicht. Donderdag schuiven we de stoelen weer richting het raam.'
-  :m<17*60?'In de winter hoef je er niet laat voor op te blijven. De keuken is dan nog open, dus je ziet het gewoon vanaf je tafel.'
+$('zontekst').textContent=m<17*60?'In de winter hoef je er niet laat voor op te blijven. De keuken is dan nog open, dus je kijkt gewoon vanaf je tafel.'
   :m<18*60?'Precies op tijd voor een laatste borrel aan het raam.'
   :'Borrel bij ons tot 18.00 uur en blijf daarna nog even op het strand hangen.';
 
-const plak=document.querySelector('.plak'),zicht=new Set();
+const kop=document.querySelector('header'), plak=document.querySelector('.plak'), zicht=new Set();
+addEventListener('scroll',()=>kop.classList.toggle('vast',scrollY>40),{passive:true});
 const kijk=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zicht.add(e.target):zicht.delete(e.target));plak.classList.toggle('aan',!zicht.size)});
-document.querySelectorAll('.hero,.brief,footer').forEach(x=>kijk.observe(x));
+document.querySelectorAll('.hero,.slot,footer').forEach(x=>kijk.observe(x));
 document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>a.closest('details').open=false);
-$('nb').onsubmit=e=>{e.preventDefault();$('nbok').textContent='Dit is een voorbeeld. Er is niets verstuurd of opgeslagen.'};
 }</script>
 </body>
 </html>
