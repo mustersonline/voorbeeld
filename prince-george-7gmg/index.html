@@ -55,6 +55,10 @@ h1 span{display:block}
 .hero .boek{position:relative;z-index:3;margin-top:auto}
 label{display:block;font-size:16px}
 select,input{width:100%;height:52px;margin-top:4px;padding:0 14px;border:1px solid #365a4e73;border-radius:8px;background:#fff;color:var(--groen);font:18px Jost,system-ui,sans-serif}
+/* iPhone: het datumveld houdt anders zijn eigen breedte aan en steekt rechts uit */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:50px;overflow:hidden}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.boek select:focus-visible,.boek input:focus-visible{outline-offset:-2px}
 .score{display:flex;flex-direction:column;justify-self:end;text-align:right;text-decoration:none;line-height:1.35}
 .score:hover span:last-child{text-decoration:underline}
 .ster{width:max-content;align-self:flex-end;font-size:22px;line-height:1.2;letter-spacing:2px;background:linear-gradient(90deg,#b9862f 86%,#365a4e40 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -196,7 +200,7 @@ footer .vb{width:100%;font-size:16px}
  .plak .bel{background:var(--zand);color:var(--groen);flex:none;padding-inline:22px}
 }
 @media(max-width:560px){
- .boek,.slot .boek{grid-template-columns:1fr 1.35fr}
+ .boek,.slot .boek{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
  .boek .btn{grid-column:1/-1}
  .slot .boek{width:calc(100vw - 40px)}
 }
@@ -288,7 +292,7 @@ footer .vb{width:100%;font-size:16px}
       <div><dt>Adres</dt><dd>Strand Camperduin 10, Schoorl. <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Beach+Restaurant+Prince+George+Camperduin">Open de route</a></dd></div>
       <div><dt>Parkeren</dt><dd>Bij Hoeve Camperduin. Vanaf daar wandel je naar het strand.</dd></div>
       <div><dt>Toegankelijkheid</dt><dd>Rolstoeltoegankelijk, met een ruim invalidetoilet.</dd></div>
-      <div><dt>Meer dan 9 personen of een vraag</dt><dd>Bel <a class="lnk" href="tel:+31881811888">088 181 1888</a> of mail <a class="lnk" href="mailto:info@princegeorge.nl">info@princegeorge.nl</a></dd></div>
+      <div><dt>Meer dan 10 personen of een vraag</dt><dd>Bel <a class="lnk" href="tel:+31881811888">088 181 1888</a> of mail <a class="lnk" href="mailto:info@princegeorge.nl">info@princegeorge.nl</a></dd></div>
     </dl>
   </div>
 </section>
@@ -315,7 +319,7 @@ const vandaag=nu.getFullYear()+'-'+p2(nu.getMonth()+1)+'-'+p2(nu.getDate()), dic
 const dagen=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
 
 document.querySelectorAll('.boek').forEach(f=>{const s=f.querySelector('select'),d=f.querySelector('input');
-  s.innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}"${n===2?' selected':''}>${n}</option>`).join('');
+  s.innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===2?' selected':''}>${n}</option>`).join('');
   d.min=d.value=vandaag;
   f.onsubmit=e=>{e.preventDefault();window.open('https://bookings.zenchef.com/results?rid=377002&lang=nl&pax='+s.value+'&day='+d.value,'_blank','noopener')}});
 
