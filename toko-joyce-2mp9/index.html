@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Toko Joyce | Indonesisch eten in Purmerend en Amsterdam-Noord</title>
+<meta name="description" content="Kant en klare Indonesische gerechten van familierecept. Toko Joyce zit op het Wormerplein in Purmerend en het Waterlandplein in Amsterdam-Noord.">
+<style>
+@font-face{font-family:Skia;src:url(img/skiacc.woff) format("woff");font-display:swap}
+:root{
+  --oranje:#d96a07;      /* uit hun CSS */
+  --geel:#fcdf88;        /* uit hun CSS */
+  --licht:#fff2e7;       /* uit hun CSS */
+  --knop:#a94f03;        /* donkere tint van hun oranje, leesbaar met wit */
+  --knop-diep:#8a4002;
+  --inkt:#3b1c02;        /* donkerste tint van hun oranje */
+  --inkt-zacht:#6b3a10;
+  --lijn:#efcf9f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--inkt);font:18px/1.55 Skia,"Gill Sans","Trebuchet MS",sans-serif}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px)}
+a{color:var(--knop)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:3px;border-radius:6px}
+.w{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.kop{max-width:620px;margin-bottom:32px}
+.kop p{text-wrap:balance;margin-top:12px;color:var(--inkt-zacht)}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;border:2px solid var(--knop);border-radius:99px;background:var(--knop);color:#fff;font-size:20px;line-height:1.2;text-decoration:none;font-weight:700}
+.knop:hover{background:var(--knop-diep);border-color:var(--knop-diep)}
+.lijn{background:transparent;color:var(--knop)}
+.lijn:hover{background:var(--knop);color:#fff;border-color:var(--knop)}
+.patroon{background:var(--geel) url(img/patroon.jpg)}
+
+.demo{background:var(--inkt);color:#fff;text-align:center;font-size:15px;line-height:1.35;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--lijn)}
+header .w{display:flex;align-items:center;gap:28px;min-height:68px}
+header .logo{margin-right:auto;padding:8px 0}
+header .logo img{width:190px;height:auto}
+nav{display:flex;gap:26px}
+nav a{color:var(--inkt);text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--knop);text-decoration:underline;text-underline-offset:5px}
+header .knop{min-height:46px;font-size:17px;padding:8px 22px}
+
+.hero{padding:0}
+.hero .w{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;padding-top:60px;padding-bottom:52px}
+h1{font-size:clamp(40px,6.3vw,84px);line-height:1;letter-spacing:-.01em}
+.hero p.zin{font-size:21px;line-height:1.45;margin-bottom:24px}
+.scores{display:flex;gap:28px;margin-top:22px}
+.scores a{color:var(--inkt);text-decoration:none;line-height:1.35}
+.scores a+a{border-left:1px solid var(--oranje);padding-left:28px}
+.scores a:hover .aantal{text-decoration:underline}
+.scores b{display:block;font-weight:400;font-size:18px}
+/* rechte cijfers, die van de huisletter dansen op de regel */
+.cijfer{display:flex;align-items:center;gap:7px;font:700 18px/1.4 Arial,sans-serif}
+.sterren{font-size:18px;letter-spacing:1px;background:linear-gradient(90deg,var(--knop) var(--v),#fff var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.aantal{font:14px/1.4 Arial,sans-serif}
+.vitrine{display:flex;justify-content:center;gap:4px;background:var(--inkt);overflow:hidden}
+.vitrine img{flex:none;max-width:none;height:300px;width:auto}
+
+.tokos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.toko{display:flex;flex-direction:column;background:var(--licht);border-radius:18px;padding:28px}
+.toko .top{display:flex;gap:20px;justify-content:space-between;align-items:flex-start}
+.toko h3{font-size:30px}
+.toko .top>div{min-width:0}
+.toko address{font-style:normal;margin-top:8px}
+.toko .top img{width:190px;border-radius:10px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--knop)}
+.status.open::before{background:var(--oranje)}
+/* de vaantjes met openingstijden van hun huidige site */
+.vaan{background:var(--knop);color:#fff;margin:24px 0 20px;padding:20px 24px 50px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 26px),0 100%)}
+.vaan div{display:flex;justify-content:space-between;padding:3px 0}
+.vaan .nu{font-weight:700}
+.toko .acties{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:auto}
+.toko .acties .knop{flex:1 1 100%}
+.toko .acties a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.klein{font-size:16px;color:var(--inkt-zacht);margin-top:22px}
+
+.gerechten{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:2px solid var(--oranje)}
+.gerechten li{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--lijn)}
+.gerechten div{flex:1}
+.gerechten h3{font-size:27px}
+.gerechten p{color:var(--inkt-zacht);line-height:1.4;margin-top:4px}
+.gerechten .knop{min-height:44px;padding:6px 20px;font-size:17px}
+.kaart{margin-top:56px;border-radius:18px;padding:40px;border-bottom:26px solid var(--oranje)}
+.kaart>h3{font-size:clamp(30px,3.6vw,40px);text-align:center}
+.soorten{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 24px}
+.soorten button{min-height:44px;padding:8px 18px;border:2px solid var(--knop);border-radius:99px;background:#fff;color:var(--knop);line-height:1.2}
+.soorten button:hover{background:var(--licht)}
+.soorten [aria-selected=true],.soorten [aria-selected=true]:hover{background:var(--knop);color:#fff}
+.blad{background:#fff;border-radius:12px;padding:32px 40px 36px;min-height:0}
+.blad+.blad{margin-top:16px}
+.blad h4{margin:0;font-weight:400;font-size:32px;line-height:1.1;color:var(--knop)}
+.blad .per{color:var(--inkt-zacht);margin-top:4px}
+.blad ul{list-style:none;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.blad li{padding:11px 0;border-top:1px solid var(--lijn);font-size:21px;line-height:1.25}
+.blad li span{display:block;font-size:17px;line-height:1.35;color:var(--inkt-zacht);margin-top:2px}
+summary{cursor:pointer;padding:13px 18px;font-size:20px;line-height:1.3;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--knop)}
+details[open]>summary::after{content:"\2212"}
+.stappen{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.stappen li{counter-increment:s;border-top:3px solid var(--knop);padding-top:16px}
+.stappen li::before{content:counter(s);font-size:44px;line-height:1;color:var(--knop)}
+.stappen h3{font-size:26px;margin:8px 0 6px}
+.midden{margin-top:36px}
+
+.bezorg .w{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.bezorg p{margin-top:12px;max-width:560px;color:var(--inkt-zacht)}
+.bezorg .knop{flex:none}
+
+.familie{background:var(--inkt);color:#fff}
+.familie .w{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.familie h2{color:var(--geel)}
+.familie .sinds{color:var(--geel);margin-top:14px;font-size:21px}
+.familie p+p{margin-top:16px}
+.familie figure{margin:28px 0 0}
+.familie figure img{width:212px;border-radius:8px}
+figcaption{font-size:15px;margin-top:8px;opacity:.85}
+
+.zelf .w{display:flex;justify-content:space-between;gap:48px;align-items:center}
+.zelf p{margin-top:12px;color:var(--inkt-zacht)}
+.schap{display:flex;gap:12px;flex:none}
+.schap img{border-radius:10px;width:140px;height:auto;min-width:0}
+
+.vragen{background:var(--licht)}
+.vragen details{border-bottom:1px solid var(--lijn)}
+.vragen summary{padding:18px 0;font-size:22px}
+.vragen details p{padding:0 40px 20px 0;max-width:680px}
+.slot{text-align:center}
+.slot p{margin:12px auto 26px;font-size:20px}
+footer{background:var(--inkt);color:#fff;padding:48px 0 56px;font-size:17px}
+footer a{color:var(--geel)}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{font-size:24px;color:var(--geel);margin-bottom:8px}
+footer a.tel{display:inline-flex;min-height:44px;align-items:center}
+
+.vast{display:none}
+
+dialog{width:min(560px,100%);max-height:min(860px,94dvh);border:0;border-radius:20px;padding:0;color:var(--inkt);box-shadow:0 20px 60px rgba(59,28,2,.4)}
+dialog::backdrop{background:rgba(59,28,2,.65)}
+dialog[open]{display:flex;flex-direction:column}
+.pkop{display:flex;align-items:center;gap:8px;padding:12px 14px 12px 22px;background:var(--geel);font-size:16px}
+.pkop span{margin-right:auto}
+.pkop button{background:none;border:0;min-height:44px;min-width:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px}
+.plijf{overflow-y:auto;padding:24px 22px;flex:1}
+.plijf h2{font-size:32px;margin-bottom:18px}
+.plijf h2:focus{outline:0}
+.keus{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--lijn);border-radius:14px;padding:18px 20px;margin-top:12px;line-height:1.4}
+.keus:hover{border-color:var(--knop);background:var(--licht)}
+.keus b{display:block;font-size:24px;font-weight:400}
+.keus span{color:var(--inkt-zacht);font-size:17px}
+.veld{margin-bottom:18px}
+label{display:block;margin-bottom:6px}
+input,select{font:inherit;color:inherit;width:100%;min-height:50px;border:2px solid var(--lijn);border-radius:10px;padding:8px 14px;background:#fff}
+input:focus,select:focus{border-color:var(--knop);outline:0}
+.tijd{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:22px}
+.uitleg{font-size:15px;color:var(--inkt-zacht);margin-top:6px;line-height:1.4}
+.fout{color:var(--knop-diep);font-weight:700;font-size:16px;margin-top:8px}
+.regel{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--lijn);line-height:1.3}
+.regel>div:first-child{flex:1}
+.regel small{display:block;color:var(--inkt-zacht);font-size:15px}
+.tel{white-space:nowrap}
+.teller{display:flex;align-items:center}
+.teller button{width:44px;height:44px;border-radius:50%;border:2px solid var(--knop);background:#fff;color:var(--knop);font:24px/1 Arial,sans-serif;padding:0}
+.teller button:hover:not(:disabled){background:var(--knop);color:#fff}
+.teller button:disabled{opacity:.35;cursor:default}
+.teller output{width:62px;text-align:center;font-size:17px}
+.pvoet{padding:14px 22px 18px;border-top:1px solid var(--lijn);background:#fff}
+.pvoet .som{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px;font-weight:700}
+.pvoet .uitleg{margin:0 0 12px}
+.pvoet .knop{width:100%}
+.eind{background:var(--geel);border-radius:14px;padding:22px;margin-bottom:22px}
+.eind h2{margin:0 0 8px}
+.bon{list-style:none;border-top:1px solid var(--lijn);margin:12px 0 22px}
+.bon li{padding:8px 0;border-bottom:1px solid var(--lijn)}
+
+@media(min-width:861px){
+  .kaart{display:grid;grid-template-columns:230px 1fr;gap:26px 28px}
+  .kaart>h3{grid-column:1/-1}
+  .kaart .soorten{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:0}
+  .kaart .soorten button{border-color:transparent;background:none;color:var(--inkt);text-align:left;font-size:20px}
+  .kaart .soorten button:hover{background:#fff}
+  .kaart .soorten [aria-selected=true],.kaart .soorten [aria-selected=true]:hover{background:var(--knop);color:#fff}
+  .blad.kort ul{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  body{font-size:17px}
+  section{padding:48px 0}
+  nav{display:none}
+  header{position:static}
+  html{scroll-padding-top:12px}
+  header .w{min-height:62px;gap:12px}
+  header .logo img{width:150px}
+  header .knop{font-size:16px;padding:6px 16px;min-height:44px}
+  .hero{display:flex;flex-direction:column-reverse}
+  .hero .w{grid-template-columns:1fr;gap:12px;padding-top:24px;padding-bottom:30px}
+  .hero p.zin{font-size:18px;margin-bottom:18px}
+  .hero .knop{width:100%}
+  .scores{margin-top:16px;gap:16px}
+  .scores a+a{padding-left:16px}
+  .scores b{font-size:17px}
+  .vitrine img{width:100%;height:190px;object-fit:cover}
+  .vitrine img+img{display:none}
+  .tokos,.gerechten,.stappen,.familie .w,footer .w{grid-template-columns:1fr}
+  .toko{padding:22px 20px}
+  .toko h3{font-size:28px}
+  .toko .top{gap:14px}
+  .toko .top img{width:112px;height:107px;object-fit:cover}
+  .kaart{padding:28px 12px 12px;margin-left:-8px;margin-right:-8px}
+  .soorten{gap:6px;margin:16px 0 18px}
+  .soorten button{padding:8px 14px;font-size:16px}
+  .blad{padding:22px 18px 16px;min-height:0}
+  .blad h4{font-size:28px}
+  .blad ul{grid-template-columns:1fr;margin-top:12px}
+  .blad li{font-size:20px}
+  .blad li span{font-size:16px}
+  .stappen{gap:24px}
+  .familie .w{gap:26px}
+  .zelf .w{flex-direction:column;align-items:stretch;gap:22px}
+  .schap{gap:8px}
+  .schap img{flex:0 1 140px}
+  .bezorg .w{flex-direction:column;align-items:flex-start;gap:22px}
+  .bezorg .knop,.midden .knop,.slot .knop{width:100%}
+  footer{padding-bottom:40px}
+  .vast{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lijn);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+  .vast.aan{transform:none;visibility:visible}
+  .vast .knop{width:100%}
+  dialog{width:100%;max-width:100%;max-height:92dvh;height:92dvh;margin:auto 0 0;border-radius:20px 20px 0 0}
+}
+@media(max-width:350px){.tokos{grid-template-columns:minmax(0,1fr)}.toko .acties .knop{padding:10px 12px;font-size:18px}header .logo img{width:120px}.vaan{padding-left:14px;padding-right:14px}.gerechten li{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vast{transition:none}}
+</style>
+</head>
+<body>
+<p class="demo">Voorbeeld. Online bestellen werkt nog niet.</p>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#top" aria-label="Toko Joyce, naar boven"><img src="img/logo.png" width="464" height="86" alt="Toko Joyce, Indonesian food service"></a>
+    <nav aria-label="Hoofdmenu"><a href="#tokos">Onze toko’s</a><a href="#gerechten">Gerechten</a><a href="#familie">De familie</a><a href="#vragen">Vragen</a></nav>
+    <button class="knop" data-bestel>Bestel je eten</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero patroon">
+  <div class="w">
+    <h1>Indonesisch eten van familie&shy;recept</h1>
+    <div>
+      <p class="zin">Kant en klaar uit onze eigen keuken, in Purmerend en Amsterdam-Noord.</p>
+      <button class="knop" data-bestel>Bestel je eten</button>
+      <div class="scores">
+        <a href="https://www.google.com/maps/search/?api=1&query=Toko+Joyce+Wormerplein+35+Purmerend" target="_blank" rel="noopener"><b>Purmerend</b><span class="cijfer"><span class="sterren" style="--v:78%" aria-hidden="true">★★★★★</span> 3,9</span><span class="aantal">158 Google-reviews</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Toko+Joyce+Waterlandplein+256+Amsterdam" target="_blank" rel="noopener"><b>Amsterdam-Noord</b><span class="cijfer"><span class="sterren" style="--v:84%" aria-hidden="true">★★★★★</span> 4,2</span><span class="aantal">180 Google-reviews</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="vitrine">
+    <img src="img/vitrine-1.jpg" width="753" height="300" alt="Bakken met warme Indonesische gerechten in de vitrine van Toko Joyce">
+    <img src="img/vitrine-2.jpg" width="720" height="300" alt="Vlees, boontjes en groenten in de vitrine van Toko Joyce">
+  </div>
+</section>
+
+<section id="tokos">
+  <div class="w">
+    <div class="kop"><h2>Kies je toko</h2></div>
+    <div class="tokos">
+      <article class="toko" data-toko="purmerend">
+        <div class="top">
+          <div><h3>Purmerend</h3><address>Wormerplein 35<br>1442 CB Purmerend</address><p class="status" aria-live="polite"></p></div>
+          <img src="img/toko-purmerend.jpg" width="200" height="107" alt="De winkel van Toko Joyce in Purmerend">
+        </div>
+        <div class="vaan"><div data-d="1"><span>Maandag</span><span>13:00 tot 19:00</span></div><div data-d="2 3 4 5 6"><span>Di t/m za</span><span>10:00 tot 19:00</span></div><div data-d="0"><span>Zondag</span><span>15:00 tot 19:00</span></div></div>
+        <div class="acties">
+          <button class="knop" data-bestel data-kies="purmerend">Bestel in Purmerend</button>
+          <a href="tel:+31299423922">(0299) 42 39 22</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Toko+Joyce+Wormerplein+35+Purmerend" target="_blank" rel="noopener">Route</a>
+        </div>
+      </article>
+      <article class="toko" data-toko="noord">
+        <div class="top">
+          <div><h3>Amsterdam-Noord</h3><address>Waterlandplein 256<br>1024 NB Amsterdam</address><p class="status" aria-live="polite"></p></div>
+          <img src="img/toko-noord.jpg" width="200" height="107" alt="De winkel van Toko Joyce in Amsterdam-Noord">
+        </div>
+        <div class="vaan"><div data-d="1"><span>Maandag</span><span>13:00 tot 19:00</span></div><div data-d="2 3 4 5 6"><span>Di t/m za</span><span>11:00 tot 19:00</span></div><div data-d="0"><span>Zondag</span><span>Gesloten</span></div></div>
+        <div class="acties">
+          <button class="knop" data-bestel data-kies="noord">Bestel in Noord</button>
+          <a href="tel:+31204945074">(020) 494 50 74</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Toko+Joyce+Waterlandplein+256+Amsterdam" target="_blank" rel="noopener">Route</a>
+        </div>
+      </article>
+    </div>
+    <p class="klein">Feestdag? Bel even of de toko open is.</p>
+  </div>
+</section>
+
+<section id="gerechten" style="padding-top:16px">
+  <div class="w">
+    <div class="kop"><h2>Favorieten uit onze keuken</h2><p>Van onze geroemde ikan, gebakken makreel in saus, tot rendang en gado gado.</p></div>
+    <ul class="gerechten">
+      <li><div><h3>Ikan Bali</h3><p>Gebakken makreel in zoet/pittige saus, per 100 gram</p></div><button class="knop lijn" data-bestel data-gerecht="0" aria-label="Kies Ikan Bali">Kies</button></li>
+      <li><div><h3>Ikan Peteh</h3><p>Gebakken makreel in pittige petehbonensaus, per 100 gram</p></div><button class="knop lijn" data-bestel data-gerecht="1" aria-label="Kies Ikan Peteh">Kies</button></li>
+      <li><div><h3>Rendang</h3><p>Rundvlees in pittige kokossaus, per 100 gram</p></div><button class="knop lijn" data-bestel data-gerecht="2" aria-label="Kies Rendang">Kies</button></li>
+      <li><div><h3>Saté Ayam</h3><p>Kipfilét in pindasaus, per 100 gram</p></div><button class="knop lijn" data-bestel data-gerecht="3" aria-label="Kies Saté Ayam">Kies</button></li>
+      <li><div><h3>Sayor Lodeh</h3><p>Groentenmelange in kokossaus, per 100 gram</p></div><button class="knop lijn" data-bestel data-gerecht="4" aria-label="Kies Sayor Lodeh">Kies</button></li>
+      <li><div><h3>Gado Gado</h3><p>Vegetarische maaltijd met pindasaus</p></div><button class="knop lijn" data-bestel data-gerecht="5" aria-label="Kies Gado Gado">Kies</button></li>
+      <li><div><h3>Nasi Rames Speciaal</h3><p>Witte rijst, 5 vleessoorten en een groentegerecht</p></div><button class="knop lijn" data-bestel data-gerecht="6" aria-label="Kies Nasi Rames Speciaal">Kies</button></li>
+      <li><div><h3>Roti Kip</h3><p>Surinaamse kipkerrie schotel met kouseband, ei, aardappel en kipkluifjes met een pannenkoek</p></div><button class="knop lijn" data-bestel data-gerecht="7" aria-label="Kies Roti Kip">Kies</button></li>
+    </ul>
+    <div class="kaart patroon" id="kaart">
+      <h3>De volledige kaart</h3>
+      <div class="soorten" role="tablist" aria-label="Soort gerecht" hidden><button role="tab" id="s0" aria-controls="b0">Maaltijden</button><button role="tab" id="s1" aria-controls="b1">Vis</button><button role="tab" id="s2" aria-controls="b2">Rund</button><button role="tab" id="s3" aria-controls="b3">Kip</button><button role="tab" id="s4" aria-controls="b4">Vegetarisch</button><button role="tab" id="s5" aria-controls="b5">Snacks</button><button role="tab" id="s6" aria-controls="b6">Zoet</button><button role="tab" id="s7" aria-controls="b7">Uit eigen keuken</button><button role="tab" id="s8" aria-controls="b8">Krupuk</button><button role="tab" id="s9" aria-controls="b9">Broodjes en fris</button></div>
+      <div class="blad" role="tabpanel" id="b0" aria-labelledby="s0"><h4>Complete Indonesische maaltijden</h4><ul><li>Nasi Rames Gewoon <span>Witte rijst, 3 vleessoorten en een groentegerecht</span></li><li>Nasi Rames Speciaal <span>Witte rijst, 5 vleessoorten en een groentegerecht</span></li><li>In plaats van witte rijst: bami/nasi goreng <span>Meerprijs</span></li><li>Gado Gado <span>Vegetarische maaltijd met pindasaus</span></li><li>Roti Kip <span>Surinaamse kipkerrie schotel met kouseband, ei, aardappel en kipkluifjes met een pannenkoek</span></li><li>Nasi/Bami Goreng <span>Per 100 gram</span></li><li>Witte rijst <span>Per 100 gram</span></li></ul></div>
+      <div class="blad kort" role="tabpanel" id="b1" aria-labelledby="s1"><h4>Visgerechten</h4><p class="per">Onze specialiteit, per 100 gram</p><ul><li>Sambal Goreng Udang <span>Garnalen in pittige saus</span></li><li>Ikan Bali <span>Gebakken makreel in zoet/pittige saus</span></li><li>Ikan Peteh <span>Gebakken makreel in pittige petehbonensaus</span></li><li>Pepesan <span>Gebakken makreel in zeer pittige saus</span></li></ul></div>
+      <div class="blad kort" role="tabpanel" id="b2" aria-labelledby="s2"><h4>Rundvleesgerechten</h4><p class="per">Per 100 gram</p><ul><li>Frekedel Semoor (Djawa) <span>Balletjes van rundergehakt</span></li><li>Daging Semoor <span>Rundvlees in zoet/kruidige saus</span></li><li>Daging Bali <span>Rundvlees in zoet/pittige saus</span></li><li>Rendang <span>Rundvlees in pittige kokossaus</span></li><li>Daging Peteh <span>Rundvlees in pittige petehbonensaus</span></li></ul></div>
+      <div class="blad" role="tabpanel" id="b3" aria-labelledby="s3"><h4>Kipgerechten</h4><p class="per">Per 100 gram</p><ul><li>Saté Ayam <span>Kipfilét in pindasaus</span></li><li>Ayam Rudjak <span>Kipfilét in pittige kokossaus</span></li><li>Ayam Setan <span>Kipfilét in hete mosterdsaus</span></li><li>Ayam Kerrie <span>Kipfilét in kerrie saus</span></li><li>Ayam Semoor <span>Kipfilét in zoete kruidige saus</span></li><li>Ati Ayam <span>Kippenlever in zoet/pittige saus</span></li><li>Ayam Ketjap <span>Kipfilét in ketjap</span></li></ul></div>
+      <div class="blad" role="tabpanel" id="b4" aria-labelledby="s4"><h4>Soja- en groentegerechten</h4><p class="per">Vegetarisch, per 100 gram</p><ul><li>Urab Urab <span>Groenten met pittige geraspte kokos</span></li><li>Katjang Panjang <span>Kouseband</span></li><li>Tumis Djamur <span>Peultjes met paddenstoel</span></li><li>Tahu Tempé Taotjo <span>Sojamix in pittige bonensaus</span></li><li>Tumis Boontjes <span>Pittige Franse sperziebonen</span></li><li>Sayor Lodeh <span>Groentenmelange in kokossaus</span></li><li>Bali Telor <span>Ei in balisaus, per stuk</span></li><li>Bali Tahu <span>Soja in zoet/pittige saus</span></li><li>Bali Tempe <span>Soja in zoet/pittige saus</span></li><li>Tja Bandung <span>Groentengerecht met broccoli</span></li><li>Atjar Tjampur <span>Zoet/zuur</span></li><li>Atjar Ketimoen <span>Komkommer zuur</span></li></ul></div>
+      <div class="blad" role="tabpanel" id="b5" aria-labelledby="s5"><h4>Indonesische snacks</h4><ul><li>Mini loempia <span>Per 10 stuks vegetarisch + saus</span></li><li>Indonesische Kroket <span>Gepaneerde aardappel met gehaktvulling</span></li><li>Risolles <span>Kipragout in deegjasje</span></li><li>Pastei <span>Kip en groenten</span></li><li>Loempia <span>Kip en groenten</span></li><li>Lemper <span>Kleefrijstrolletje met kip</span></li><li>Bapao <span>Gestoomd broodje met kip/rund</span></li><li>Frekedel Djagung <span>Pittig, vegetarisch maiskoekje</span></li><li>Bara <span>Surinaamse snack</span></li></ul></div>
+      <div class="blad kort" role="tabpanel" id="b6" aria-labelledby="s6"><h4>Zoete snacks</h4><ul><li>Spekkoek heel, half of kwart <span>Cake met speculaaskruiden</span></li><li>Kwe Lapis <span>Kokuspudding</span></li><li>Pisang Goreng <span>Gebakken banaan</span></li><li>Dadarisi <span>Pannenkoekje met Javaanse suiker en kokosvulling</span></li><li>Klepon <span>Kleefrijstbonbon met Javaanse suiker, per bakje</span></li></ul></div>
+      <div class="blad" role="tabpanel" id="b7" aria-labelledby="s7"><h4>Ook uit eigen keuken</h4><ul><li>Sambal Badjak Heet</li><li>Sambal Badjak Superheet</li><li>Sambal Manis <span>Zoet</span></li><li>Sambal Djeroek <span>Frisse citroensmaak</span></li><li>Sambal Peteh <span>Met petehbonen</span></li><li>Rode saus (bapao, loempia) <span>Zoet/zuur/pittig</span></li><li>Seroendeng <span>Geroosterde kokos met pinda’s, per bakje</span></li><li>Sambal Goreng Tempé Kering <span>Drooggebakken soja</span></li><li>Sambal Goreng Ikan Teri <span>Kleine gebakken visjes</span></li><li>Pindasaus <span>Per zakje</span></li><li>Katjang Bawang <span>Knoflookpinda’s per bakje</span></li></ul></div>
+      <div class="blad kort" role="tabpanel" id="b8" aria-labelledby="s8"><h4>Overige bijproducten</h4><ul><li>Krupuk <span>Garnalen</span></li><li>Emping Melindjo <span>Zoute notenkrupuk</span></li><li>Emping Manis <span>Zoete notenkrupuk</span></li><li>Opak Pedis <span>Pittige cassave krupuk</span></li><li>Rempeyek <span>Pittige pindakoeken</span></li><li>Palembang <span>Tapioca krupuk</span></li></ul></div>
+      <div class="blad kort" role="tabpanel" id="b9" aria-labelledby="s9"><h4>Broodjes en frisdranken</h4><ul><li>Vers gebakken pistoletjes <span>Wit of meergranen, gevuld met een keuze uit al onze gerechten (bv. saté, rendang, bakkeljauw)</span></li><li>Diverse frisdranken <span>Kokosdrankjes, Maaza, Ginger Beer, Spa Blauw etc.</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="zo" style="background:var(--licht)">
+  <div class="w">
+    <div class="kop"><h2>Zo bestel je</h2></div>
+    <ol class="stappen">
+      <li><h3>Kies je toko</h3><p>Purmerend of Amsterdam-Noord.</p></li>
+      <li><h3>Kies je gerechten</h3><p>Een complete maaltijd, of losse gerechten per 100 gram.</p></li>
+      <li><h3>Haal het af</h3><p>Kies een tijd waarop de toko open is.<span data-bezorgen> Of laat het bezorgen.</span></p></li>
+    </ol>
+    <div class="midden"><button class="knop" data-bestel>Bestel je eten</button></div>
+  </div>
+</section>
+
+<!-- BEZORGEN: weghalen? Zet BEZORGEN onderaan in het script op false. Dan verdwijnt alles met data-bezorgen, ook in het bestelpaneel. -->
+<section class="bezorg" data-bezorgen>
+  <div class="w">
+    <div><h2>Liever thuisblijven?</h2><p>Kies bij je bestelling voor bezorgen. Vul je postcode in en kies wat je wilt eten.</p></div>
+    <button class="knop lijn" data-bestel data-hoe="bezorgen">Laat je eten bezorgen</button>
+  </div>
+</section>
+<!-- EINDE BEZORGEN -->
+
+<section class="familie" id="familie">
+  <div class="w">
+    <div>
+      <h2>Het begon met een bus</h2>
+      <p class="sinds">Familiebedrijf sinds 1970</p>
+      <figure><img src="img/gevel-purmerend.jpg" width="212" height="106" loading="lazy" alt="Winkelruit met de naam Toko Joyce in Purmerend"><figcaption>De toko in Purmerend</figcaption></figure>
+    </div>
+    <div>
+      <p>Onze vader, Freddy Lassay, begon zijn eerste toko in een grote bus, een warung keliling. Daarmee kwam hij bij de mensen langs de deur om zijn Indonesische producten te verkopen.</p>
+      <p>Intussen hebben wij, Nono en Gwendel, de toko’s van hem overgenomen. Onze oom en tante, Rene en Susila Lassay, werken nog steeds hard mee in de keuken.</p>
+      <p>We koken naar originele familierecepten, met verse kruiden.</p>
+      <p>Selamat makan,<br>Nono en Gwendel</p>
+    </div>
+  </div>
+</section>
+
+<section class="zelf">
+  <div class="w">
+    <div><h2>Zelf koken?</h2><p>In de toko vind je ook Indonesische, Japanse, Surinaamse en Thaise producten.</p></div>
+    <div class="schap"><img src="img/schap-1.jpg" width="140" height="105" loading="lazy" alt="Potjes op het schap bij Toko Joyce"><img src="img/schap-2.jpg" width="140" height="105" loading="lazy" alt="Pakjes op het schap bij Toko Joyce"><img src="img/schap-3.jpg" width="140" height="105" loading="lazy" alt="Flessen op het schap bij Toko Joyce"></div>
+  </div>
+</section>
+
+<section class="vragen" id="vragen">
+  <div class="w">
+    <div class="kop"><h2>Goed om te weten</h2></div>
+    <details><summary>Hebben jullie vegetarische gerechten?</summary><p>Ja. Gado gado is een complete vegetarische maaltijd met pindasaus. Op de kaart staan ook losse soja- en groentegerechten, zoals sayor lodeh en urab urab.</p></details>
+    <details><summary>Hoe pittig is het eten?</summary><p>Dat verschilt per gerecht. Daging semoor is zoet en kruidig, rendang is pittig en pepesan is zeer pittig. Het staat bij elk gerecht op de kaart.</p></details>
+    <details><summary>Kan ik nasi of bami nemen in plaats van witte rijst?</summary><p>Ja, bij de nasi rames kun je voor een meerprijs bami of nasi goreng kiezen.</p></details>
+    <details><summary>Zijn jullie op zondag open?</summary><p>Purmerend is op zondag open van 15:00 tot 19:00. Amsterdam-Noord is op zondag gesloten.</p></details>
+    <details><summary>Kan ik parkeren in Purmerend?</summary><p>Ja, het Wormerplein is makkelijk te bereiken en je kunt er goed parkeren.</p></details>
+  </div>
+</section>
+
+<section class="slot patroon">
+  <div class="w"><h2>Trek gekregen?</h2><p>Kies je toko en stel je maaltijd samen.</p><button class="knop" data-bestel>Bestel je eten</button></div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div><h3>Toko Joyce</h3><p>Indonesisch eten van familierecept, sinds 1970.</p></div>
+    <div><h3>Purmerend</h3><p>Wormerplein 35<br>1442 CB Purmerend</p><a class="tel" href="tel:+31299423922">(0299) 42 39 22</a></div>
+    <div><h3>Amsterdam-Noord</h3><p>Waterlandplein 256<br>1024 NB Amsterdam</p><a class="tel" href="tel:+31204945074">(020) 494 50 74</a></div>
+  </div>
+</footer>
+
+<div class="vast"><button class="knop" data-bestel>Bestel je eten</button></div>
+
+<dialog id="paneel" aria-labelledby="ptitel">
+  <div class="pkop"><span id="pstap"></span><button id="pterug">Terug</button><button id="pdicht">Sluiten</button></div>
+  <div class="plijf" id="plijf"></div>
+  <div class="pvoet" id="pvoet" hidden></div>
+</dialog>
+
+<script>
+const BEZORGEN = true; // false = alleen afhalen, alles over bezorgen verdwijnt
+const TOKOS = {
+  purmerend: {naam:'Purmerend', adres:'Wormerplein 35', tel:'(0299) 42 39 22', link:'+31299423922', uren:{0:[15,19],1:[13,19],2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,19]}},
+  noord: {naam:'Amsterdam-Noord', adres:'Waterlandplein 256', tel:'(020) 494 50 74', link:'+31204945074', uren:{1:[13,19],2:[11,19],3:[11,19],4:[11,19],5:[11,19],6:[11,19]}}
+};
+const GERECHTEN = [{"naam": "Ikan Bali", "uitleg": "Gebakken makreel in zoet/pittige saus, per 100 gram", "per": 100}, {"naam": "Ikan Peteh", "uitleg": "Gebakken makreel in pittige petehbonensaus, per 100 gram", "per": 100}, {"naam": "Rendang", "uitleg": "Rundvlees in pittige kokossaus, per 100 gram", "per": 100}, {"naam": "Saté Ayam", "uitleg": "Kipfilét in pindasaus, per 100 gram", "per": 100}, {"naam": "Sayor Lodeh", "uitleg": "Groentenmelange in kokossaus, per 100 gram", "per": 100}, {"naam": "Gado Gado", "uitleg": "Vegetarische maaltijd met pindasaus", "per": 1}, {"naam": "Nasi Rames Speciaal", "uitleg": "Witte rijst, 5 vleessoorten en een groentegerecht", "per": 1}, {"naam": "Roti Kip", "uitleg": "Surinaamse kipkerrie schotel met kouseband, ei, aardappel en kipkluifjes met een pannenkoek", "per": 1}];
+const DAGEN = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+if (!BEZORGEN) $$('[data-bezorgen]').forEach(e => e.remove());
+
+// Altijd de tijd in Nederland, ook als het toestel anders staat
+function nu() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Amsterdam',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, +x.value]));
+  const datum = new Date(Date.UTC(p.year, p.month - 1, p.day));
+  return {datum, dag: datum.getUTCDay(), min: p.hour * 60 + p.minute};
+}
+const klok = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+function status(t) {
+  const n = nu(), u = t.uren[n.dag];
+  if (u && n.min >= u[0] * 60 && n.min < u[1] * 60) return {open:true, tekst:'Nu open, tot ' + klok(u[1] * 60)};
+  if (u && n.min < u[0] * 60) return {open:false, tekst:'Nu gesloten, vandaag open om ' + klok(u[0] * 60)};
+  for (let i = 1; i < 8; i++) { const d = (n.dag + i) % 7; if (t.uren[d]) return {open:false, tekst:'Nu gesloten, ' + (i === 1 ? 'morgen' : DAGEN[d]) + ' open om ' + klok(t.uren[d][0] * 60)}; }
+}
+function toonStatus() {
+  $$('.toko').forEach(k => {
+    const s = status(TOKOS[k.dataset.toko]), e = k.querySelector('.status');
+    if (e.textContent !== s.tekst) e.textContent = s.tekst;
+    e.classList.toggle('open', s.open);
+    k.querySelectorAll('.vaan div').forEach(r => r.classList.toggle('nu', r.dataset.d.split(' ').includes(String(nu().dag))));
+  });
+}
+toonStatus(); setInterval(toonStatus, 30000);
+
+// Menukaart: een soort tegelijk. Zonder script staat alles onder elkaar.
+const bladen = $$('.blad'), soorten = $('.soorten');
+soorten.hidden = false;
+const kiesBlad = n => { bladen.forEach((x, i) => x.hidden = i !== n); [...soorten.children].forEach((k, i) => { k.setAttribute('aria-selected', i === n); k.tabIndex = i === n ? 0 : -1; }); };
+[...soorten.children].forEach((k, i) => k.onclick = () => kiesBlad(i));
+soorten.onkeydown = e => {
+  const r = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key]; if (!r) return;
+  const a = [...soorten.children], n = (a.indexOf(document.activeElement) + r + a.length) % a.length;
+  e.preventDefault(); kiesBlad(n); a[n].focus();
+};
+kiesBlad(0);
+
+// Halve uren binnen de openingstijden, vanaf een half uur na nu
+function momenten(t) {
+  const n = nu(), uit = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(n.datum.getTime() + i * 864e5), u = t.uren[d.getUTCDay()];
+    if (!u) continue;
+    let m = u[0] * 60; const tijden = [];
+    if (i === 0) m = Math.max(m, Math.ceil((n.min + 30) / 30) * 30);
+    for (; m < u[1] * 60; m += 30) tijden.push(klok(m));
+    const dt = d.getUTCDate() + ' ' + d.toLocaleDateString('nl-NL', {month:'long', timeZone:'UTC'});
+    if (tijden.length) uit.push({naam:(i === 0 ? 'Vandaag' : i === 1 ? 'Morgen' : DAGEN[d.getUTCDay()][0].toUpperCase() + DAGEN[d.getUTCDay()].slice(1)) + ', ' + dt, tijden});
+  }
+  return uit;
+}
+
+// Bestelpaneel. Alles blijft in de browser, er wordt niets verstuurd.
+const P = $('#paneel');
+let b = {};
+const leeg = () => ({stap:1, toko:null, hoe:null, aantal:{}, postcode:'', dag:0, tijd:'', vast:false});
+const hoeveel = (g, n) => g.per === 100 ? n * 100 + ' gram' : n + 'x';
+const gekozen = () => GERECHTEN.map((g, i) => ({g, n: b.aantal[i] || 0})).filter(x => x.n);
+
+$$('[data-bestel]').forEach(k => k.addEventListener('click', () => {
+  if (!b.stap || b.stap === 4) b = leeg();
+  if (k.dataset.kies) { if (b.toko !== k.dataset.kies) { b.dag = 0; b.tijd = ''; } b.toko = k.dataset.kies; b.stap = 2; }
+  if (k.dataset.hoe) { b.hoe = k.dataset.hoe; b.stap = b.toko ? 3 : 1; b.vast = true; }
+  if (k.dataset.gerecht) b.aantal[k.dataset.gerecht] = (b.aantal[k.dataset.gerecht] || 0) || 1;
+  naHoe(); teken(); P.showModal(); $('#ptitel').focus();
+}));
+// zonder bezorgen valt er niets te kiezen en slaan we stap 2 over
+function naHoe() { if (!BEZORGEN) { b.hoe = 'afhalen'; if (b.stap === 2) b.stap = 3; } }
+function ga(stap) { b.stap = stap; naHoe(); teken(); $('#plijf').scrollTop = 0; $('#ptitel').focus(); }
+$('#pdicht').onclick = () => P.close();
+P.addEventListener('click', e => { if (e.target === P) P.close(); });
+$('#pterug').onclick = () => { b.vast = false; b.stap = b.stap === 3 && BEZORGEN ? 2 : 1; teken(); $('#ptitel').focus(); };
+
+function teken() {
+  const l = $('#plijf'), v = $('#pvoet'), t = TOKOS[b.toko], totaal = BEZORGEN ? 3 : 2;
+  v.hidden = true;
+  $('#pterug').hidden = b.stap === 1 || b.stap === 4;
+  $('#pstap').textContent = b.stap === 4 ? 'Voorbeeld' : 'Voorbeeld, stap ' + (BEZORGEN ? b.stap : b.stap === 1 ? 1 : 2) + ' van ' + totaal;
+  if (b.stap === 1) {
+    l.innerHTML = '<h2 id="ptitel" tabindex="-1">Bij welke toko bestel je?</h2>' + Object.entries(TOKOS).map(([k, x]) => `<button class="keus" data-t="${k}"><b>${x.naam}</b><span>${x.adres}<br>${status(x).tekst}</span></button>`).join('');
+    l.querySelectorAll('[data-t]').forEach(k => k.onclick = () => { if (b.toko !== k.dataset.t) { b.dag = 0; b.tijd = ''; } b.toko = k.dataset.t; ga(b.vast ? 3 : 2); });
+  }
+  if (b.stap === 2) {
+    l.innerHTML = `<h2 id="ptitel" tabindex="-1">Afhalen of bezorgen?</h2>
+      <button class="keus" data-h="afhalen"><b>Afhalen</b><span>${t.adres}, ${t.naam}</span></button>
+      <button class="keus" data-h="bezorgen"><b>Bezorgen</b><span>Vanuit de toko in ${t.naam}</span></button>`;
+    l.querySelectorAll('[data-h]').forEach(k => k.onclick = () => { b.hoe = k.dataset.h; ga(3); });
+  }
+  if (b.stap === 3) {
+    const bz = b.hoe === 'bezorgen', dagen = momenten(t);
+    l.innerHTML = `<h2 id="ptitel" tabindex="-1">Wat wil je eten?</h2>
+      ${bz ? `<div class="veld"><label for="pc">Je postcode</label><input id="pc" autocomplete="postal-code" maxlength="7" placeholder="1234 AB" aria-describedby="pcu"><p class="uitleg" id="pcu">In de echte versie zie je hier of de toko bij jou bezorgt.</p></div>` : ''}
+      ${GERECHTEN.map((g, i) => `<div class="regel"><div>${g.naam}<small>${g.uitleg}</small></div><div class="teller"><button data-i="${i}" data-s="-1" aria-label="Minder ${g.naam}">&minus;</button><output></output><button data-i="${i}" data-s="1" aria-label="Meer ${g.naam}">+</button></div></div>`).join('')}
+      <div class="tijd"><div><label for="dag">${bz ? 'Bezorgen op' : 'Afhalen op'}</label><select id="dag">${dagen.map((d, i) => `<option value="${i}">${d.naam}</option>`).join('')}</select></div><div><label for="uur">Tijd</label><select id="uur"></select></div></div>`;
+    v.hidden = false;
+    v.innerHTML = `<p class="som"><span>Totaal</span><span id="som"></span></p><p class="uitleg">De prijzen staan nog niet op de kaart. In de echte versie zie je hier het bedrag.</p><p class="fout" id="fout" role="alert" hidden></p><button class="knop" id="klaar">${bz ? 'Bekijk je bezorging' : 'Bekijk je afhaalbestelling'}</button>`;
+    const uren = () => { $('#uur').innerHTML = dagen[b.dag].tijden.map(x => `<option>${x}</option>`).join(''); if (dagen[b.dag].tijden.includes(b.tijd)) $('#uur').value = b.tijd; b.tijd = $('#uur').value; };
+    if (!dagen[b.dag]) b.dag = 0;
+    $('#dag').value = b.dag; uren();
+    $('#dag').onchange = e => { b.dag = +e.target.value; uren(); };
+    $('#uur').onchange = e => b.tijd = e.target.value;
+    if (bz) { $('#pc').value = b.postcode; $('#pc').oninput = e => b.postcode = e.target.value; }
+    const tel = () => {
+      l.querySelectorAll('.teller').forEach((r, i) => { const n = b.aantal[i] || 0; r.querySelector('output').textContent = n ? (GERECHTEN[i].per === 100 ? n * 100 + ' g' : n) : '0'; r.firstElementChild.disabled = !n; });
+      const n = gekozen().length; $('#som').textContent = n + (n === 1 ? ' gerecht' : ' gerechten');
+    };
+    l.querySelectorAll('[data-s]').forEach(k => k.onclick = () => { const i = k.dataset.i; b.aantal[i] = Math.max(0, (b.aantal[i] || 0) + +k.dataset.s); $('#fout').hidden = true; tel(); });
+    tel();
+    $('#klaar').onclick = () => {
+      const f = $('#fout'); let m = '';
+      if (bz && !/^[1-9]\d{3}\s?[a-z]{2}$/i.test(b.postcode.trim())) { m = 'Vul je postcode in, bijvoorbeeld 1234 AB.'; $('#pc').focus(); }
+      else if (!gekozen().length) m = 'Kies eerst minstens één gerecht.';
+      f.textContent = m; f.hidden = !m;
+      if (!m) { b.moment = dagen[b.dag].naam.toLowerCase() + ' om ' + b.tijd; ga(4); }
+    };
+  }
+  if (b.stap === 4) {
+    l.innerHTML = `<div class="eind"><h2 id="ptitel" tabindex="-1">Dit is een voorbeeld. Er is niets besteld.</h2><p>Wil je nu eten? Bel de toko in ${t.naam}: <a class="tel" href="tel:${t.link}">${t.tel}</a></p></div>
+      <p>Zo zou je bestelling eruitzien:</p>
+      <ul class="bon"><li>${b.hoe === 'bezorgen' ? 'Bezorgen op <span id="bpc"></span>' : 'Afhalen bij ' + t.adres + ', ' + t.naam}, ${b.moment}</li>${gekozen().map(x => `<li>${hoeveel(x.g, x.n)} ${x.g.naam}</li>`).join('')}</ul>
+      <button class="knop lijn" id="sluit">Terug naar de site</button>`;
+    if ($('#bpc')) $('#bpc').textContent = b.postcode.trim().toUpperCase();
+    $('#sluit').onclick = () => P.close();
+  }
+}
+
+// Vaste knop op mobiel: pas na de hero, weg bij de laatste knop en de footer
+const zicht = new Map(), vast = $('.vast');
+const kijk = new IntersectionObserver(r => { r.forEach(x => zicht.set(x.target, x.isIntersecting)); vast.classList.toggle('aan', ![...zicht.values()].some(Boolean)); });
+[$('.hero'), $('.slot'), $('footer')].forEach(e => kijk.observe(e));
+</script>
+</body>
+</html>
