@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Brow lamination en Korean lash lift in Purmerend | SD Beauty</title>
 <meta name="description" content="Brow lamination, Korean lash lift, skincare en make-up bij SD Beauty in Purmerend. Elke dag open van 09.00 tot 17.00. Kies je behandeling en boek online.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#5e0113">
 <link rel="icon" href="img/logo.png">
@@ -52,7 +52,8 @@ h1 text{font:500 150px Pop,sans-serif;fill:var(--blos);letter-spacing:-3px}
 .vn i::after{content:"";position:absolute;bottom:20px;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--blos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e0113' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
 .vn input:focus-visible~i::after{outline:3px solid #fff;outline-offset:3px}
 .vn span{position:absolute;bottom:26px;padding:6px 16px;border-radius:99px;background:var(--rood);font-size:16px;pointer-events:none}
-.vn .l{left:var(--rand)}.vn .n{right:var(--rand)}
+/* labels zitten vast aan de schuiflijn: links ervan is voor, rechts ervan is na */
+.vn .l{right:calc(100% - var(--x) + 34px)}.vn .n{left:calc(var(--x) + 34px)}
 
 .beh,.over,.vraag,.plek{padding:clamp(60px,7.5vw,120px) var(--rand)}
 .beh h2{margin-bottom:clamp(28px,3.6vw,56px)}
@@ -90,6 +91,7 @@ dialog{width:min(440px,calc(100vw - 40px));padding:32px;border:0;border-radius:1
 dialog::backdrop{background:#2a0008b3}
 dialog h2{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
 dialog .btn{width:100%;margin-top:24px}
+.ham,.plak{display:none}
 @media(max-width:860px){
  body{font-size:17px}
  .kop{grid-template-columns:minmax(0,1fr)}
@@ -98,7 +100,17 @@ dialog .btn{width:100%;margin-top:24px}
  .r{padding:12px 0 18px;gap:12px}.r .btn{width:100%}.r small{font-size:15px}
  .vn{--x:34%;min-height:270px}
  .vn img{object-position:14% 40%}
- nav{display:none}
+ header>.btn{display:none}
+ .ham{display:grid;gap:8px;align-content:center;justify-items:end;width:48px;height:48px;margin-right:-4px;padding:0 4px;border:0;background:none;color:inherit;cursor:pointer}
+ .ham i{width:30px;height:2px;background:currentColor;transition:transform .2s}
+ .ham[aria-expanded=true] i:first-child{transform:translateY(5px) rotate(45deg)}
+ .ham[aria-expanded=true] i:last-child{transform:translateY(-5px) rotate(-45deg)}
+ nav{display:none;position:absolute;inset:100% 0 auto;height:calc(100dvh - 68px);margin:0;padding:8px var(--rand) 28px;background:var(--rood);font-size:28px;font-weight:500;letter-spacing:-.03em}
+ .ham[aria-expanded=true]+nav{display:block}
+ nav a{display:block;padding:14px 0;border-bottom:1px solid var(--lijn)}
+ .plak{display:block;position:fixed;inset:auto 0 0;z-index:10;padding:10px var(--rand) calc(10px + env(safe-area-inset-bottom));background:var(--rood);visibility:hidden;transform:translateY(100%);transition:transform .2s,visibility .2s}
+ .plak.aan{visibility:visible;transform:none}
+ .plak .btn{width:100%}
  .uit,.over,.vraag,.plek{grid-template-columns:minmax(0,1fr)}
  .uit{gap:20px}
  .uit .btn,.over .btn,.plek .btn{width:100%}
@@ -112,7 +124,8 @@ dialog .btn{width:100%;margin-top:24px}
 <body id="top">
 <header>
   <a class="logo" href="#top"><img src="img/logo-licht.png" alt="SD Beauty"></a>
-  <nav aria-label="Menu"><a href="#behandelingen">Behandelingen</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav>
+  <button class="ham" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <nav id="menu" aria-label="Menu"><a href="#behandelingen">Behandelingen</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav>
   <button class="btn" data-b="">Boek je afspraak</button>
 </header>
 <main>
@@ -193,6 +206,7 @@ dialog .btn{width:100%;margin-top:24px}
 </section>
 </main>
 <footer>Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van SD Beauty.</footer>
+<div class="plak"><button class="btn" data-b="">Boek je afspraak</button></div>
 <dialog aria-labelledby="dk">
   <h2 id="dk">Hier opent de online agenda</h2>
   <p></p>
@@ -211,6 +225,14 @@ vn.onpointermove=e=>{if(!start)return;
  if(!sleep&&dx>4&&dx>dy)sleep=true;if(sleep)plek(e)};
 vn.onpointerup=e=>{if(start&&(sleep||Math.abs(e.clientY-start.clientY)<8))plek(e);start=null};
 vn.onpointercancel=()=>start=null;
+const ham=$('.ham'),open=()=>ham.getAttribute('aria-expanded')==='true',menu=o=>ham.setAttribute('aria-expanded',o);
+ham.onclick=()=>menu(!open());
+document.addEventListener('click',e=>{if(e.target.closest('nav a')||!e.target.closest('header'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open()){menu(false);ham.focus()}});
+/* vaste boekknop op mobiel: na de hero, weg zodra het contactdeel met eigen knop in beeld is */
+const zicht=new Map(),io=new IntersectionObserver(r=>{r.forEach(x=>zicht.set(x.target,x.isIntersecting));
+ $('.plak').classList.toggle('aan',![...zicht.values()].some(Boolean))},{rootMargin:'-45% 0px 0px'});
+[$('.hero'),$('.plek'),$('footer')].forEach(x=>io.observe(x));
 /* in de echte site openen deze knoppen het boekingssysteem, bijvoorbeeld Salonized */
 document.querySelectorAll('[data-b]').forEach(k=>k.onclick=()=>{
  $('dialog p').textContent=(k.dataset.b?`Je koos: ${k.dataset.b}. `:'')+'Hier kies je straks je dag en tijd in het boekingssysteem van de salon. Dit is een voorbeeld, er wordt niets geboekt.';
