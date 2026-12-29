@@ -36,10 +36,10 @@ h1 svg{display:block;width:100%;height:auto;margin-top:-1.2vw;overflow:visible}
 h1 text{font:500 150px Pop,sans-serif;fill:var(--blos);letter-spacing:-3px}
 .r{display:grid;gap:16px;justify-items:start;padding-bottom:30px}
 .r small{font-size:16px}
-.vn{position:relative;flex:1;min-height:clamp(320px,34vw,620px);overflow:hidden;--x:50%;touch-action:pan-y;user-select:none}
+.vn{position:relative;flex:1;min-height:clamp(320px,34vw,620px);overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .vn img{position:absolute;inset:0;object-position:50% 40%;pointer-events:none}
 .vn .voor{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.vn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.vn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .vn i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--blos);pointer-events:none}
 .vn i::after{content:"";position:absolute;bottom:20px;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--blos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e0113' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
 .vn input:focus-visible~i::after{outline:3px solid #fff;outline-offset:3px}
@@ -207,7 +207,16 @@ footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
 <script>
 const $=s=>document.querySelector(s),vn=$('.vn'),form=$('form');
 if(matchMedia('(max-width:860px)').matches)$('.vn input').value=34;
-$('.vn input').oninput=e=>vn.style.setProperty('--x',e.target.value+'%');
+const schuif=$('.vn input'),zet=v=>{schuif.value=v=Math.max(0,Math.min(100,v));vn.style.setProperty('--x',v+'%')};
+schuif.oninput=()=>zet(+schuif.value);
+/* slepen kan overal op de foto; verticaal vegen blijft gewoon scrollen */
+let start=null,sleep=false;const plek=e=>{const b=vn.getBoundingClientRect();zet((e.clientX-b.left)/b.width*100)};
+vn.onpointerdown=e=>{if(e.button)return;start=e;sleep=false;vn.setPointerCapture(e.pointerId)};
+vn.onpointermove=e=>{if(!start)return;
+ const dx=Math.abs(e.clientX-start.clientX),dy=Math.abs(e.clientY-start.clientY);
+ if(!sleep&&dx>4&&dx>dy)sleep=true;if(sleep)plek(e)};
+vn.onpointerup=e=>{if(start&&(sleep||Math.abs(e.clientY-start.clientY)<8))plek(e);start=null};
+vn.onpointercancel=()=>start=null;
 const opties=['Brow lamination','Korean lash lift','Brows en lashes samen','Skincare','Make-up'];
 const chip=(n,w,h,i)=>`<label><input type="radio" name="${n}" value="${w}"${i?'':' checked'}><span>${h}</span></label>`;
 $('[data-n=b]').innerHTML=opties.map((o,i)=>chip('b',o,o,i)).join('');
