@@ -9,137 +9,195 @@
 <meta name="theme-color" content="#5e0113">
 <link rel="icon" href="img/logo.png">
 <style>
+@font-face{font-family:Bod;src:url(img/BodoniModawght400600.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:Pop;src:url(img/Poppinswght400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Pop;src:url(img/Poppinswght500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{color-scheme:dark;--rood:#5e0113;--blos:#f6e4de;--roze:#e2b9ad;--bg:var(--rood);--fg:var(--blos);--lijn:color-mix(in srgb,var(--fg) 30%,transparent);--rand:max(4vw,20px)}
+:root{--rood:#5e0113;--nacht:#170709;--inkt:#33121a;--blos:#f6e4de;--wit:#fffaf7;--rand:max(20px,calc((100vw - 1180px)/2));--fg:var(--rood);--bg:var(--wit);--lijn:#5e011338}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--rood)}
-body{margin:0;background:var(--rood);color:var(--blos);font:400 18px/1.55 Pop,system-ui,sans-serif;overflow-x:clip}
-h1,h2,p,ul,fieldset{margin:0;padding:0;border:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--wit);color:var(--inkt);font:400 17px/1.6 Pop,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
 ul{list-style:none}
-h2{font-weight:500;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+h2,h3{font-family:Bod,Georgia,serif;font-weight:500;color:var(--fg);text-wrap:balance}
+h2{font-size:clamp(35px,3.5vw,47px);line-height:1.06;letter-spacing:-.02em}
+h3{font-size:clamp(23px,2.3vw,31px);line-height:1.15;letter-spacing:-.01em}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 32px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);font:500 18px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
-.btn:hover{background:color-mix(in srgb,var(--fg) 88%,#fff)}
-.beh,.over,.vraag{--fg:var(--rood);--lijn:#5e011340;background:var(--bg);color:var(--fg)}
-.beh{--bg:var(--blos)}
-.over{--bg:var(--roze)}
-.vraag{--bg:#fffaf7}
-.beh :focus-visible,.over :focus-visible,.vraag :focus-visible{outline-color:var(--rood)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.w{padding-inline:var(--rand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 32px;border:1px solid var(--fg);border-radius:0;background:var(--fg);color:var(--bg);font:500 16px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--bg);color:var(--fg)}
+.acties{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.acties a{padding:10px 0;font-weight:500}
+section{padding-block:clamp(64px,7vw,108px)}
 
-header{position:sticky;top:0;z-index:20;height:68px;padding:0 var(--rand);display:flex;align-items:center;justify-content:space-between;background:var(--rood)}
-.logo img{width:auto;height:46px}
-nav{display:flex;gap:36px;margin-left:auto;margin-right:36px;font-size:17px}
-nav a{text-decoration:none;padding:10px 0}
+header{position:sticky;top:0;z-index:20;height:76px;display:flex;align-items:center;background:var(--blos)}
+.logo{display:block}
+.logo img{width:auto;height:50px}
+nav{display:flex;gap:34px;margin:0 34px 0 auto;font-size:16px;color:var(--rood)}
+nav a{padding:10px 0;text-decoration:none}
 nav a:hover{text-decoration:underline}
-header .btn{min-height:44px;padding-inline:24px;font-size:16px}
+header .btn{min-height:46px;padding-inline:24px;--bg:var(--blos)}
+.ham,.plak,.mob{display:none}
 
-.hero{display:flex;flex-direction:column;min-height:calc(100svh - 68px)}
-.kop{padding:0 var(--rand);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:0 6vw;align-items:end}
-h1{font-weight:500;font-size:clamp(28px,3.1vw,46px);line-height:1.1;letter-spacing:-.03em;padding-top:1vw}
-h1 svg{display:block;width:100%;height:auto;margin-top:-1.2vw;overflow:visible}
-h1 text{font:500 150px Pop,sans-serif;fill:var(--blos);letter-spacing:-3px}
-.r{display:grid;gap:16px;justify-items:start;padding-bottom:30px}
-.r small{font-size:16px}
-.vn{position:relative;flex:1;min-height:clamp(320px,34vw,620px);overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.vn img{position:absolute;inset:0;object-position:50% 40%;pointer-events:none}
+.hero{--bg:var(--blos);background:linear-gradient(var(--blos) 72%,var(--wit) 0);color:var(--rood);padding-block:18px 0;display:grid;justify-items:center;text-align:center}
+h1{width:min(660px,100%);font:500 clamp(27px,3vw,42px)/1.1 Bod,Georgia,serif;letter-spacing:-.015em}
+h1 svg{display:block;width:100%;height:auto;margin-top:-4px;overflow:visible}
+h1 text{font:600 176px Bod,Georgia,serif;fill:currentColor;letter-spacing:-2px}
+.hero p{margin:8px 0 20px;max-width:34em}
+.hero .acties{justify-content:center;margin-bottom:34px}
+.hero figure{width:100%;aspect-ratio:1248/455}
+
+.beh{display:grid;grid-template-columns:1fr 2.1fr;gap:32px clamp(32px,6vw,88px);align-items:start}
+.beh .k{position:sticky;top:110px;display:grid;gap:18px}
+.beh li{display:grid;grid-template-columns:190px 1fr auto;gap:30px;align-items:center;padding:20px 0;border-top:1px solid var(--lijn)}
+.beh li:last-child{border-bottom:1px solid var(--lijn)}
+.beh li img{height:128px}
+.beh li p{margin-top:6px;font-size:16px;line-height:1.5}
+.beh li .btn{min-height:48px;padding-inline:26px}
+
+.res{--fg:var(--blos);--bg:var(--rood);background:var(--rood);color:var(--blos)}
+.res .k{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(26px,3vw,42px)}
+.vn{position:relative;aspect-ratio:1228/480;overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vn img{position:absolute;inset:0;pointer-events:none}
 .vn .voor{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .vn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .vn i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--blos);pointer-events:none}
-.vn i::after{content:"";position:absolute;bottom:20px;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--blos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e0113' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.vn i::after{content:"";position:absolute;bottom:20px;left:50%;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:var(--blos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e0113' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
 .vn input:focus-visible~i::after{outline:3px solid #fff;outline-offset:3px}
-.vn span{position:absolute;bottom:26px;padding:6px 16px;border-radius:99px;background:var(--rood);font-size:16px;pointer-events:none}
 /* labels zitten vast aan de schuiflijn: links ervan is voor, rechts ervan is na */
+.vn span{position:absolute;bottom:20px;height:48px;padding:0 20px;display:grid;place-items:center;background:var(--rood);color:var(--blos);font:500 22px/1 Bod,Georgia,serif;pointer-events:none}
 .vn .l{right:calc(100% - var(--x) + 34px)}.vn .n{left:calc(var(--x) + 34px)}
 
-.beh,.over,.vraag,.plek{padding:clamp(60px,7.5vw,120px) var(--rand)}
-.beh h2{margin-bottom:clamp(28px,3.6vw,56px)}
-.beh li,.vraag details{border-top:1px solid var(--lijn)}
-.beh li:last-child,.vraag details:last-child{border-bottom:1px solid var(--lijn)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:500}
+.over{--fg:var(--blos);--bg:var(--nacht);--lijn:#f6e4de3d;background:#060405;color:var(--blos);padding-block:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);padding-left:0}
+.over figure{min-height:680px;position:relative}
+.over figure img{position:absolute;inset:0;object-position:50% 60%}
+.over figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,#060405)}
+.over .t{padding-block:clamp(56px,7vw,104px);display:grid;gap:20px;align-content:center;justify-items:start}
+.over p{max-width:34em}
+.over ul{width:100%;margin:12px 0}
+.over li{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 24px;padding:14px 0;border-top:1px solid var(--lijn);font-size:16px}
+.over li:last-child{border-bottom:1px solid var(--lijn)}
+.over li b{font:500 21px/1.3 Bod,Georgia,serif}
+
+.vrg{display:grid;grid-template-columns:1fr 2.1fr;gap:28px clamp(32px,6vw,88px);align-items:start}
+.vrg details{border-top:1px solid var(--lijn)}
+.vrg details:last-of-type{border-bottom:1px solid var(--lijn)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-weight:500;font-size:18px;line-height:1.35;color:var(--fg)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:22px;height:22px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
-details[open]>summary::after{background-size:100% 2px,0 0}
-summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
-.beh summary{padding:clamp(16px,1.5vw,24px) 0;font-size:clamp(28px,3.9vw,60px);line-height:1.1;letter-spacing:-.04em}
-.uit{display:grid;grid-template-columns:1fr 1.5fr;gap:24px 6vw;padding:6px 0 clamp(28px,3vw,48px)}
-.uit>div{display:grid;gap:26px;justify-items:start;align-content:start}
-.uit p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:24em}
-.uit img{height:clamp(210px,26vw,400px);border-radius:6px}
+summary::after{content:"";flex:none;width:17px;height:17px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat}
+details[open]>summary::after{background-size:100% 1.5px,0 0}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+.vrg details p{padding:0 40px 24px 0}
 
-.over{padding:0;display:grid;grid-template-columns:1fr 1fr}
-.over figure{margin:0;height:clamp(420px,48vw,720px)}
-.over figure img{object-position:50% 62%}
-.over .t{padding:clamp(48px,6vw,96px) var(--rand);display:grid;gap:22px;align-content:center;justify-items:start}
-.over p{font-size:clamp(18px,1.5vw,22px);max-width:27em}
+.con{--bg:var(--blos);background:var(--blos);display:grid;grid-template-columns:1fr 2.1fr;gap:32px clamp(32px,6vw,88px);align-items:start}
+.con .g{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.con h3{margin-bottom:8px}
+.con .g a{display:inline-block;padding:8px 0;font-weight:500;color:var(--rood)}
+.con .acties{grid-column:1/-1}
 
-.vraag{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 6vw;align-items:start}
-.vraag summary{padding:20px 0;font-size:clamp(19px,1.6vw,23px);line-height:1.3}
-.vraag details p{padding:0 44px 24px 0;max-width:36em}
-.vraag details a{display:inline-block;padding:4px 0}
+footer{--fg:var(--blos);--bg:var(--rood);--lijn:#f6e4de3d;background:var(--rood);color:var(--blos);padding-block:44px 26px;font-size:16px}
+.bov{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 44px}
+.bov .logo img{height:64px}
+.fl{display:flex;flex-wrap:wrap;gap:2px 34px}
+.fl a{padding:10px 0;text-decoration:none}
+.fl a:hover{text-decoration:underline}
+.soc{display:flex;gap:6px}
+.soc a{display:grid;place-items:center;width:46px;height:46px;color:inherit}
+.soc a:hover{background:var(--fg);color:var(--bg)}
+.soc svg{width:25px;height:25px;fill:currentColor}
+.onder{margin-top:32px;padding-top:20px;border-top:1px solid var(--lijn);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px}
 
-.plek{display:grid;grid-template-columns:1fr 1.5fr;gap:36px 6vw;align-items:start}
-.plek>div:first-child{display:grid;gap:28px;justify-items:start}
-.plek .g{display:grid;grid-template-columns:repeat(3,auto);gap:28px 40px;justify-content:space-between}
-.plek b{display:block;font-weight:500;margin-bottom:6px}
-.plek .g a{display:inline-block;padding:7px 0}
-footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
-dialog{width:min(440px,calc(100vw - 40px));padding:32px;border:0;border-radius:16px;background:var(--blos);color:var(--rood);--fg:var(--rood);--bg:var(--blos)}
-dialog::backdrop{background:#2a0008b3}
-dialog h2{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
-dialog .btn{width:100%;margin-top:24px}
-.ham,.plak{display:none}
+dialog{width:min(440px,calc(100vw - 40px));padding:34px;border:0;background:var(--wit);color:var(--inkt)}
+dialog::backdrop{background:#170709cc}
+dialog h2{font-size:32px;margin-bottom:12px}
+dialog .btn{width:100%;margin-top:22px}
+
 @media(max-width:860px){
- body{font-size:17px}
- .kop{grid-template-columns:minmax(0,1fr)}
- h1{font-size:clamp(22px,6.5vw,52px);padding-top:8px}
- h1 svg{margin-top:2px}
- .r{padding:12px 0 18px;gap:12px}.r .btn{width:100%}.r small{font-size:15px}
- .vn{--x:34%;min-height:270px}
- .vn img{object-position:14% 40%}
+ body{font-size:16px}
+ header{height:66px}
+ html{scroll-padding-top:66px}
  header>.btn{display:none}
- .ham{display:grid;gap:8px;align-content:center;justify-items:end;width:48px;height:48px;margin-right:-4px;padding:0 4px;border:0;background:none;color:inherit;cursor:pointer}
- .ham i{width:30px;height:2px;background:currentColor;transition:transform .2s}
- .ham[aria-expanded=true] i:first-child{transform:translateY(5px) rotate(45deg)}
- .ham[aria-expanded=true] i:last-child{transform:translateY(-5px) rotate(-45deg)}
- nav{display:none;position:absolute;inset:100% 0 auto;height:calc(100dvh - 68px);margin:0;padding:8px var(--rand) 28px;background:var(--rood);font-size:28px;font-weight:500;letter-spacing:-.03em}
+ .logo img{height:46px}
+ .ham{display:grid;gap:8px;align-content:center;justify-items:end;width:48px;height:48px;margin:0 -4px 0 auto;padding:0 4px;border:0;background:none;color:var(--rood);cursor:pointer}
+ .ham i{width:28px;height:1.5px;background:currentColor;transition:transform .2s}
+ .ham[aria-expanded=true] i:first-child{transform:translateY(4.75px) rotate(45deg)}
+ .ham[aria-expanded=true] i:last-child{transform:translateY(-4.75px) rotate(-45deg)}
+ nav{display:none;position:absolute;inset:100% 0 auto;height:calc(100dvh - 66px);margin:0;padding:12px var(--rand) 28px;background:var(--blos);font:500 30px/1.2 Bod,Georgia,serif;overflow:auto}
  .ham[aria-expanded=true]+nav{display:block}
- nav a{display:block;padding:14px 0;border-bottom:1px solid var(--lijn)}
- .plak{display:block;position:fixed;inset:auto 0 0;z-index:10;padding:10px var(--rand) calc(10px + env(safe-area-inset-bottom));background:var(--rood);visibility:hidden;transform:translateY(100%);transition:transform .2s,visibility .2s}
+ nav>a{display:block;padding:16px 0;border-bottom:1px solid var(--lijn)}
+ .mob{display:grid;gap:18px;margin-top:28px}
+ .mob .soc{margin-left:-10px}
+ header .mob .btn{width:100%;min-height:54px}
+ .hero{padding-top:14px}
+ h1{font-size:clamp(25px,7.2vw,44px)}
+ .hero p{margin:6px 0 16px}
+ .hero .acties{margin-bottom:26px;gap:4px 24px;flex-direction:column;width:100%}
+ .hero .btn{width:100%}
+ .hero figure{width:calc(100% + 2*var(--rand));aspect-ratio:1.12}
+ .hero figure img{object-position:7% 50%}
+ .beh,.vrg,.con,.over{grid-template-columns:minmax(0,1fr)}
+ .beh .k{position:static}
+ .vn{--x:42%;aspect-ratio:1.05;margin-inline:calc(var(--rand)*-1)}
+ .vn img{object-position:14% 50%}
+ .over{padding-inline:0;gap:0}
+ .over figure{min-height:0;aspect-ratio:1.02}
+ .over figure::after{background:linear-gradient(transparent 70%,#060405)}
+ .over .t{padding:16px var(--rand) 64px}
+ footer{padding-block:36px 26px}
+}
+@media(max-width:560px){
+ .beh li{grid-template-columns:104px 1fr;gap:4px 18px;padding:18px 0;align-items:start}
+ .beh li img{height:136px;grid-row:span 2}
+ .beh li p{font-size:15px;margin-top:4px}
+ .beh li .btn{justify-self:start;align-self:end;min-height:44px;margin-top:8px}
+ .over li,.con .g{grid-template-columns:minmax(0,1fr)}
+ .con .g{gap:24px}
+ .over .btn,.con .acties .btn{width:100%}
+ .bov{display:grid;justify-items:start}
+ .fl{display:grid;grid-template-columns:auto auto;gap:0 48px}
+ .bov .soc{margin-left:-10px}
+}
+@media(max-width:860px){
+ .plak{display:block;position:fixed;inset:auto 0 0;z-index:10;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--wit);border-top:1px solid var(--lijn);visibility:hidden;transform:translateY(100%);transition:transform .2s,visibility .2s}
  .plak.aan{visibility:visible;transform:none}
  .plak .btn{width:100%}
- .uit,.over,.vraag,.plek{grid-template-columns:minmax(0,1fr)}
- .uit{gap:20px}
- .uit .btn,.over .btn,.plek .btn{width:100%}
- .uit>div,.over .t,.plek>div:first-child{justify-items:stretch}
- .over figure{height:min(97vw,700px)}
- .plek .g{grid-template-columns:minmax(0,1fr);gap:22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
-<header>
-  <a class="logo" href="#top"><img src="img/logo-licht.png" alt="SD Beauty"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol></svg>
+<header class="w">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="SD Beauty"></a>
   <button class="ham" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-  <nav id="menu" aria-label="Menu"><a href="#behandelingen">Behandelingen</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav>
+  <nav id="menu" aria-label="Menu"><a href="#behandelingen">Behandelingen</a><a href="#resultaat">Resultaat</a><a href="#over">Over ons</a><a href="#contact">Contact</a><div class="mob"><button class="btn" data-b="">Boek je afspraak</button><div class="soc"><a href="https://www.instagram.com/sdbeautyssalon/" target="_blank" rel="noopener" aria-label="SD Beauty op Instagram"><svg><use href="#ig"/></svg></a><a href="https://www.tiktok.com/@sdbeautyssalon" target="_blank" rel="noopener" aria-label="SD Beauty op TikTok"><svg><use href="#tt"/></svg></a></div></div></nav>
   <button class="btn" data-b="">Boek je afspraak</button>
 </header>
 <main>
-<section class="hero">
-  <div class="kop">
-    <h1 aria-label="Wakker worden met mooie brows">Wakker worden met mooie
-      <svg viewBox="0 0 1000 268" aria-hidden="true"><path id="boog" d="M34 250C270 150 570 60 1020 215" fill="none"/><text><textPath href="#boog"><tspan font-size="150">b</tspan><tspan font-size="148">r</tspan><tspan font-size="144">o</tspan><tspan font-size="139">o</tspan><tspan font-size="133">o</tspan><tspan font-size="127">o</tspan><tspan font-size="120">o</tspan><tspan font-size="113">o</tspan><tspan font-size="106">o</tspan><tspan font-size="98">o</tspan><tspan font-size="90">o</tspan><tspan font-size="81">w</tspan><tspan font-size="72">s</tspan></textPath></text></svg>
-    </h1>
-    <div class="r">
-      <p>Brows, lashes, skincare en make&#8209;up in Purmerend.</p>
-      <button class="btn" data-b="">Boek je afspraak</button>
-      <small>Elke dag open, van 09.00 tot 17.00</small>
-    </div>
-  </div>
+<section class="hero w">
+  <h1 aria-label="Wakker worden met mooie brows">Wakker worden met mooie
+    <svg viewBox="0 0 1000 262" aria-hidden="true"><path id="boog" d="M44 248C270 158 570 62 1010 212" fill="none"/><text><textPath href="#boog"><tspan font-size="168">b</tspan><tspan font-size="165">r</tspan><tspan font-size="161">o</tspan><tspan font-size="155">o</tspan><tspan font-size="149">o</tspan><tspan font-size="142">o</tspan><tspan font-size="135">o</tspan><tspan font-size="127">o</tspan><tspan font-size="118">o</tspan><tspan font-size="109">o</tspan><tspan font-size="100">o</tspan><tspan font-size="90">w</tspan><tspan font-size="80">s</tspan></textPath></text></svg>
+  </h1>
+  <p>Beautysalon in Purmerend voor brows, lashes, skincare en make&#8209;up.</p>
+  <div class="acties"><button class="btn" data-b="">Boek je afspraak</button><a href="#behandelingen">Bekijk de behandelingen</a></div>
+  <figure><img src="img/brow.jpg" alt="Volle, omhoog gekamde wenkbrauwen en gekrulde wimpers na een behandeling bij SD Beauty"></figure>
+</section>
+
+<section class="beh w" id="behandelingen">
+  <div class="k"><h2>Behandelingen</h2><p>Kies je behandeling en boek online een dag en tijd die jou uitkomt.</p></div>
+  <ul>
+    <li><img src="img/na.jpg" alt="Wenkbrauw na een brow lamination" style="object-position:94% 50%" loading="lazy"><div><h3>Brow lamination</h3><p>Je eigen haartjes omhoog en in model. Vol en fluffy.</p></div><button class="btn" data-b="Brow lamination" aria-label="Boek Brow lamination">Boek</button></li>
+    <li><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:6% 50%" loading="lazy"><div><h3>Korean lash lift</h3><p>Je eigen wimpers gelift en gekruld, zonder extensions.</p></div><button class="btn" data-b="Korean lash lift" aria-label="Boek Korean lash lift">Boek</button></li>
+    <li><img src="img/brow.jpg" alt="Wenkbrauw en wimpers na de behandeling" style="object-position:6% 50%" loading="lazy"><div><h3>Brows en lashes samen</h3><p>Een brow lamination en Korean lash lift in één afspraak.</p></div><button class="btn" data-b="Brows en lashes samen" aria-label="Boek Brows en lashes samen">Boek</button></li>
+    <li><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:30% 30%" loading="lazy"><div><h3>Skincare</h3><p>Een gezichtsbehandeling voor een frisse, stralende huid.</p></div><button class="btn" data-b="Skincare" aria-label="Boek Skincare">Boek</button></li>
+    <li><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 85%" loading="lazy"><div><h3>Make-up</h3><p>Voor een feest, een fotomoment of gewoon omdat het kan.</p></div><button class="btn" data-b="Make-up" aria-label="Boek Make-up">Boek</button></li>
+  </ul>
+</section>
+
+<section class="res w" id="resultaat">
+  <div class="k"><h2>Voor en na</h2><p>Een brow lamination, met je eigen haartjes. Sleep over de foto.</p></div>
   <div class="vn">
     <img class="na" src="img/na.jpg" alt="Na de brow lamination: volle, omhoog gekamde wenkbrauwen">
     <img class="voor" src="img/voor.jpg" alt="Voor de brow lamination: dunne, lichte wenkbrauwen">
@@ -148,64 +206,48 @@ dialog .btn{width:100%;margin-top:24px}
   </div>
 </section>
 
-<section class="beh" id="behandelingen">
-  <h2>Waar kom je voor?</h2>
-  <ul>
-    <li><details name="beh" open>
-      <summary>Brow lamination</summary>
-      <div class="uit"><div><p>Voor wenkbrauwen die alle kanten op groeien. Je eigen haartjes omhoog en in model, vol en fluffy.</p><button class="btn" data-b="Brow lamination">Boek brow lamination</button></div><img src="img/brow.jpg" alt="Wenkbrauwen na een brow lamination" style="object-position:50% 50%"></div>
-    </details></li>
-    <li><details name="beh">
-      <summary>Korean lash lift</summary>
-      <div class="uit"><div><p>Voor wimpers die recht naar voren staan. Gelift en gekruld, zonder extensions.</p><button class="btn" data-b="Korean lash lift">Boek Korean lash lift</button></div><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:0 50%" loading="lazy"></div>
-    </details></li>
-    <li><details name="beh">
-      <summary>Brows en lashes</summary>
-      <div class="uit"><div><p>Allebei in één afspraak, dan ben je in één keer klaar.</p><button class="btn" data-b="Brows en lashes">Boek brows en lashes</button></div><img src="img/na.jpg" alt="Wenkbrauw en wimpers na de behandeling" style="object-position:96% 50%" loading="lazy"></div>
-    </details></li>
-    <li><details name="beh">
-      <summary>Skincare</summary>
-      <div class="uit"><div><p>Voor een huid die er moe uitziet. Even liggen en niets hoeven.</p><button class="btn" data-b="Skincare">Boek skincare</button></div><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:50% 25%" loading="lazy"></div>
-    </details></li>
-    <li><details name="beh">
-      <summary>Make-up</summary>
-      <div class="uit"><div><p>Voor een feest of een fotomoment. Vertel wat je mooi vindt.</p><button class="btn" data-b="Make-up">Boek make-up</button></div><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 62%" loading="lazy"></div>
-    </details></li>
-  </ul>
-</section>
-
-<section class="over" id="over">
+<section class="over w" id="over">
   <figure><img src="img/behandeling.jpg" alt="Behandeling van de wimpers bij SD Beauty" loading="lazy"></figure>
   <div class="t">
     <h2>Over SD Beauty</h2>
-    <p>SD Beauty is een beautysalon in Purmerend voor brows, lashes, skincare en make&#8209;up.</p>
-    <p>We gaan uit van wat je al hebt. Je eigen wenkbrauwen, je eigen wimpers en je eigen huid, maar dan op hun mooist.</p>
-    <p>Jij gaat liggen, wij doen de rest.</p>
-  </div>
-</section>
-
-<section class="vraag" id="vragen">
-  <h2>Goed om te weten</h2>
-  <div>
-    <details><summary>Ik weet niet welke behandeling ik moet kiezen</summary><p>Stuur ons een berichtje op Instagram en vertel wat je graag anders ziet. Dan kiezen we samen.<br><a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a></p></details>
-    <details><summary>Wat is het verschil tussen een lash lift en extensions?</summary><p>Bij extensions komen er losse wimpers bij. Bij een Korean lash lift blijven het je eigen wimpers, die worden gelift en gekruld.</p></details>
-    <details><summary>Kan ik ook in het weekend komen?</summary><p>Ja. We zijn elke dag open, ook op zaterdag en zondag, van 09.00 tot 17.00.</p></details>
-  </div>
-</section>
-
-<section class="plek" id="contact">
-  <div>
-    <h2>Hier vind je ons</h2>
+    <p>We gaan uit van wat je al hebt: je eigen wenkbrauwen, je eigen wimpers en je eigen huid. Die laten we zo mooi mogelijk uitkomen, zodat je je op je best voelt.</p>
+    <ul>
+      <li><b>Natuurlijk</b><span>Bij brows en lashes werken we met je eigen haartjes.</span></li>
+      <li><b>Alles in één salon</b><span>Brows, lashes, skincare en make&#8209;up.</span></li>
+      <li><b>Elke dag open</b><span>Ook op zaterdag en zondag, van 09.00 tot 17.00.</span></li>
+    </ul>
     <button class="btn" data-b="">Boek je afspraak</button>
   </div>
+</section>
+
+<section class="vrg w" id="vragen">
+  <h2>Vragen</h2>
+  <div>
+      <details name="v" open><summary>Hoe maak ik een afspraak?</summary><p>Kies een behandeling en tik op Boek. In de online agenda kies je daarna zelf een dag en tijd.</p></details>
+      <details name="v"><summary>Ik weet niet welke behandeling ik moet kiezen</summary><p>Stuur ons een berichtje op Instagram en vertel wat je graag anders ziet. Dan kiezen we samen. <a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a></p></details>
+      <details name="v"><summary>Wat is het verschil tussen een lash lift en extensions?</summary><p>Bij extensions komen er losse wimpers bij. Bij een Korean lash lift blijven het je eigen wimpers, die worden gelift en gekruld.</p></details>
+      <details name="v"><summary>Kan ik brows en lashes in één afspraak doen?</summary><p>Ja, een brow lamination en Korean lash lift kun je samen boeken.</p></details>
+      <details name="v"><summary>Kan ik ook in het weekend komen?</summary><p>Ja. We zijn elke dag open, ook op zaterdag en zondag, van 09.00 tot 17.00.</p></details>
+  </div>
+</section>
+
+<section class="con w" id="contact">
+  <h2>Hier vind je ons</h2>
   <div class="g">
-    <p><b>Adres</b>Van IJsendijkstraat 409b<br>Purmerend<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Van+IJsendijkstraat+409b+Purmerend" target="_blank" rel="noopener">Plan je route</a></p>
-    <p><b>Open</b>Maandag tot en met zondag<br>09.00 tot 17.00</p>
-    <p><b>Contact</b><a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a><br><a href="https://www.instagram.com/sdbeautyssalon/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@sdbeautyssalon" target="_blank" rel="noopener">TikTok</a></p>
+    <div><h3>Adres</h3><p>Van IJsendijkstraat 409b<br>Purmerend</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Van+IJsendijkstraat+409b+Purmerend" target="_blank" rel="noopener">Plan je route</a></div>
+    <div><h3>Open</h3><p>Maandag tot en met zondag<br>09.00 tot 17.00</p></div>
+    <div class="acties"><button class="btn" data-b="">Boek je afspraak</button><a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Eerst iets vragen? Stuur een DM</a></div>
   </div>
 </section>
 </main>
-<footer>Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van SD Beauty.</footer>
+<footer class="w">
+  <div class="bov">
+    <a class="logo" href="#top"><img src="img/logo-licht.png" alt="SD Beauty, naar boven"></a>
+    <div class="fl"><a href="#behandelingen">Behandelingen</a><a href="#resultaat">Resultaat</a><a href="#over">Over ons</a><a href="#vragen">Vragen</a><a href="#contact">Contact</a></div>
+    <div class="soc"><a href="https://www.instagram.com/sdbeautyssalon/" target="_blank" rel="noopener" aria-label="SD Beauty op Instagram"><svg><use href="#ig"/></svg></a><a href="https://www.tiktok.com/@sdbeautyssalon" target="_blank" rel="noopener" aria-label="SD Beauty op TikTok"><svg><use href="#tt"/></svg></a></div>
+  </div>
+  <div class="onder"><span>© 2026 SD Beauty</span><span>Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van SD Beauty.</span></div>
+</footer>
 <div class="plak"><button class="btn" data-b="">Boek je afspraak</button></div>
 <dialog aria-labelledby="dk">
   <h2 id="dk">Hier opent de online agenda</h2>
@@ -214,7 +256,7 @@ dialog .btn{width:100%;margin-top:24px}
 </dialog>
 <script>
 const $=s=>document.querySelector(s),vn=$('.vn');
-if(matchMedia('(max-width:860px)').matches)$('.vn input').value=34;
+if(matchMedia('(max-width:860px)').matches)$('.vn input').value=42;
 const schuif=$('.vn input'),zet=v=>{schuif.value=v=Math.max(0,Math.min(100,v));vn.style.setProperty('--x',v+'%')};
 schuif.oninput=()=>zet(+schuif.value);
 /* slepen kan overal op de foto; verticaal vegen blijft gewoon scrollen */
@@ -225,14 +267,14 @@ vn.onpointermove=e=>{if(!start)return;
  if(!sleep&&dx>4&&dx>dy)sleep=true;if(sleep)plek(e)};
 vn.onpointerup=e=>{if(start&&(sleep||Math.abs(e.clientY-start.clientY)<8))plek(e);start=null};
 vn.onpointercancel=()=>start=null;
-const ham=$('.ham'),open=()=>ham.getAttribute('aria-expanded')==='true',menu=o=>ham.setAttribute('aria-expanded',o);
-ham.onclick=()=>menu(!open());
+const ham=$('.ham'),isOpen=()=>ham.getAttribute('aria-expanded')==='true',menu=o=>ham.setAttribute('aria-expanded',o);
+ham.onclick=()=>menu(!isOpen());
 document.addEventListener('click',e=>{if(e.target.closest('nav a')||!e.target.closest('header'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open()){menu(false);ham.focus()}});
-/* vaste boekknop op mobiel: na de hero, weg zodra het contactdeel met eigen knop in beeld is */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){menu(false);ham.focus()}});
+/* vaste boekknop op mobiel: na de hero, weg bij het contactdeel en de footer */
 const zicht=new Map(),io=new IntersectionObserver(r=>{r.forEach(x=>zicht.set(x.target,x.isIntersecting));
  $('.plak').classList.toggle('aan',![...zicht.values()].some(Boolean))},{rootMargin:'-45% 0px 0px'});
-[$('.hero'),$('.plek'),$('footer')].forEach(x=>io.observe(x));
+[$('.hero'),$('.con'),$('footer')].forEach(x=>io.observe(x));
 /* in de echte site openen deze knoppen het boekingssysteem, bijvoorbeeld Salonized */
 document.querySelectorAll('[data-b]').forEach(k=>k.onclick=()=>{
  $('dialog p').textContent=(k.dataset.b?`Je koos: ${k.dataset.b}. `:'')+'Hier kies je straks je dag en tijd in het boekingssysteem van de salon. Dit is een voorbeeld, er wordt niets geboekt.';
