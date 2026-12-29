@@ -11,22 +11,30 @@
 <style>
 @font-face{font-family:Pop;src:url(img/Poppinswght400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Pop;src:url(img/Poppinswght500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{color-scheme:dark;--rood:#5e0113;--diep:#4a000e;--blos:#f6e4de;--lijn:#f6e4de47;--rand:max(4vw,20px)}
+:root{color-scheme:dark;--rood:#5e0113;--blos:#f6e4de;--roze:#e2b9ad;--bg:var(--rood);--fg:var(--blos);--lijn:color-mix(in srgb,var(--fg) 30%,transparent);--rand:max(4vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--rood)}
 body{margin:0;background:var(--rood);color:var(--blos);font:400 18px/1.55 Pop,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,ul,fieldset{margin:0;padding:0;border:0}
 ul{list-style:none}
-h2{font-weight:500;font-size:clamp(40px,6.4vw,96px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 32px;border:0;border-radius:99px;background:var(--blos);color:var(--rood);font:500 18px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
-.btn:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 32px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);font:500 18px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:color-mix(in srgb,var(--fg) 88%,#fff)}
+.beh,.over,.vraag{--fg:var(--rood);--lijn:#5e011340;background:var(--bg);color:var(--fg)}
+.beh{--bg:var(--blos)}
+.over{--bg:var(--roze)}
+.vraag{--bg:#fffaf7}
+.beh :focus-visible,.over :focus-visible,.vraag :focus-visible{outline-color:var(--rood)}
 
 header{position:sticky;top:0;z-index:20;height:68px;padding:0 var(--rand);display:flex;align-items:center;justify-content:space-between;background:var(--rood)}
 .logo img{width:auto;height:46px}
+nav{display:flex;gap:36px;margin-left:auto;margin-right:36px;font-size:17px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
 header .btn{min-height:44px;padding-inline:24px;font-size:16px}
 
 .hero{display:flex;flex-direction:column;min-height:calc(100svh - 68px)}
@@ -46,49 +54,42 @@ h1 text{font:500 150px Pop,sans-serif;fill:var(--blos);letter-spacing:-3px}
 .vn span{position:absolute;bottom:26px;padding:6px 16px;border-radius:99px;background:var(--rood);font-size:16px;pointer-events:none}
 .vn .l{left:var(--rand)}.vn .n{right:var(--rand)}
 
-.beh{padding:clamp(56px,8vw,130px) var(--rand)}
-.beh li{position:relative;border-top:1px solid var(--lijn)}
-.beh li:last-child{border-bottom:1px solid var(--lijn)}
-summary{list-style:none;cursor:pointer;padding:clamp(18px,1.8vw,30px) 130px clamp(18px,1.8vw,30px) 0;font-weight:500;font-size:clamp(30px,6.6vw,104px);line-height:1.05;letter-spacing:-.045em}
+.beh,.over,.vraag,.plek{padding:clamp(60px,7.5vw,120px) var(--rand)}
+.beh h2{margin-bottom:clamp(28px,3.6vw,56px)}
+.beh li,.vraag details{border-top:1px solid var(--lijn)}
+.beh li:last-child,.vraag details:last-child{border-bottom:1px solid var(--lijn)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:500}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:.3em;font-size:.6em;font-weight:400;vertical-align:.14em}
-details[open] summary::after{content:"–"}
-summary:hover{color:#fff}
-.beh li>.btn{position:absolute;right:0;top:calc(clamp(18px,1.8vw,30px) + clamp(30px,6.6vw,104px)*.525);transform:translateY(-50%);min-height:48px;padding-inline:26px}
-.uit{display:grid;grid-template-columns:1fr 1.9fr;gap:24px 6vw;padding-bottom:clamp(24px,3vw,48px)}
-.uit p{font-size:clamp(18px,1.6vw,24px);line-height:1.45;max-width:22em}
-.uit img{height:clamp(210px,30vw,480px);border-radius:6px}
+summary::after{content:"";flex:none;width:22px;height:22px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}
+details[open]>summary::after{background-size:100% 2px,0 0}
+summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.beh summary{padding:clamp(16px,1.5vw,24px) 0;font-size:clamp(28px,3.9vw,60px);line-height:1.1;letter-spacing:-.04em}
+.uit{display:grid;grid-template-columns:1fr 1.5fr;gap:24px 6vw;padding:6px 0 clamp(28px,3vw,48px)}
+.uit>div{display:grid;gap:26px;justify-items:start;align-content:start}
+.uit p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:24em}
+.uit img{height:clamp(210px,26vw,400px);border-radius:6px}
 
-.boek{background:var(--diep);padding:clamp(56px,8vw,130px) var(--rand);display:grid;grid-template-columns:1fr 1.25fr;gap:32px 6vw;align-items:start}
-.boek .in{display:grid;gap:22px}
-form{display:grid;gap:30px}
-legend{padding:0;margin-bottom:12px;font-weight:500}
-.op{display:flex;flex-wrap:wrap;gap:8px}
-.op label{position:relative;cursor:pointer}
-.op input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
-.op span{display:flex;align-items:center;min-height:50px;padding:8px 20px;border-radius:99px;border:1px solid #f6e4de80;font-size:17px;line-height:1.2}
-.op label:hover span{border-color:var(--blos)}
-.op input:checked+span{background:var(--blos);border-color:var(--blos);color:var(--rood)}
-.op input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.dagen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px calc(var(--rand)*-1) -4px -4px}
-.dagen::-webkit-scrollbar{display:none}
-.dagen label{flex:0 0 74px}
-.dagen span{flex-direction:column;justify-content:center;gap:2px;min-height:92px;padding:8px 4px;border-radius:12px;font-size:15px}
-.dagen b{font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.03em}
-.tijden{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
-.tijden span{justify-content:center;padding-inline:8px}
-.slot{display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;border-top:1px solid var(--lijn);padding-top:26px}
-.ber{flex:1 1 260px}.ber b{font-weight:500}
-.vb{font-size:15px}
+.over{padding:0;display:grid;grid-template-columns:1fr 1fr}
+.over figure{margin:0;height:clamp(420px,48vw,720px)}
+.over figure img{object-position:50% 62%}
+.over .t{padding:clamp(48px,6vw,96px) var(--rand);display:grid;gap:22px;align-content:center;justify-items:start}
+.over p{font-size:clamp(18px,1.5vw,22px);max-width:27em}
 
-.plek{display:grid;grid-template-columns:1fr 1fr}
-.plek figure{margin:0;height:clamp(380px,50vw,760px)}
-.plek figure img{object-position:50% 62%}
-.plek .t{padding:clamp(48px,6vw,96px) var(--rand);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.plek .g{display:grid;grid-template-columns:repeat(2,auto);gap:28px 40px;justify-content:start}
+.vraag{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 6vw;align-items:start}
+.vraag summary{padding:20px 0;font-size:clamp(19px,1.6vw,23px);line-height:1.3}
+.vraag details p{padding:0 44px 24px 0;max-width:36em}
+.vraag details a{display:inline-block;padding:4px 0}
+
+.plek{display:grid;grid-template-columns:1fr 1.5fr;gap:36px 6vw;align-items:start}
+.plek>div:first-child{display:grid;gap:28px;justify-items:start}
+.plek .g{display:grid;grid-template-columns:repeat(3,auto);gap:28px 40px;justify-content:space-between}
+.plek b{display:block;font-weight:500;margin-bottom:6px}
 .plek .g a{display:inline-block;padding:7px 0}
 footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
-.plak{display:none}
+dialog{width:min(440px,calc(100vw - 40px));padding:32px;border:0;border-radius:16px;background:var(--blos);color:var(--rood);--fg:var(--rood);--bg:var(--blos)}
+dialog::backdrop{background:#2a0008b3}
+dialog h2{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+dialog .btn{width:100%;margin-top:24px}
 @media(max-width:860px){
  body{font-size:17px}
  .kop{grid-template-columns:minmax(0,1fr)}
@@ -97,16 +98,13 @@ footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
  .r{padding:12px 0 18px;gap:12px}.r .btn{width:100%}.r small{font-size:15px}
  .vn{--x:34%;min-height:270px}
  .vn img{object-position:14% 40%}
- summary{padding-right:96px;font-size:clamp(25px,7.3vw,52px)}
- .beh li>.btn{top:calc(18px + clamp(25px,7.3vw,52px)*.525);padding-inline:20px;font-size:16px;min-height:44px}
- .uit,.boek,.plek{grid-template-columns:minmax(0,1fr)}
- .uit{gap:16px}
- .slot .btn{width:100%}
- .plek figure{height:400px}
- .plek .g{grid-template-columns:minmax(0,1fr);gap:20px}
- footer{padding-bottom:104px}
- .plak.aan{display:flex;position:fixed;inset:auto 0 0;z-index:30;padding:10px 16px 14px;background:var(--rood);border-top:1px solid var(--lijn)}
- .plak .btn{flex:1}
+ nav{display:none}
+ .uit,.over,.vraag,.plek{grid-template-columns:minmax(0,1fr)}
+ .uit{gap:20px}
+ .uit .btn,.over .btn,.plek .btn{width:100%}
+ .uit>div,.over .t,.plek>div:first-child{justify-items:stretch}
+ .over figure{height:min(97vw,700px)}
+ .plek .g{grid-template-columns:minmax(0,1fr);gap:22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -114,7 +112,8 @@ footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
 <body id="top">
 <header>
   <a class="logo" href="#top"><img src="img/logo-licht.png" alt="SD Beauty"></a>
-  <a class="btn" href="#boeken">Boek je afspraak</a>
+  <nav aria-label="Menu"><a href="#behandelingen">Behandelingen</a><a href="#over">Over ons</a><a href="#contact">Contact</a></nav>
+  <button class="btn" data-b="">Boek je afspraak</button>
 </header>
 <main>
 <section class="hero">
@@ -124,7 +123,7 @@ footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
     </h1>
     <div class="r">
       <p>Brows, lashes, skincare en make&#8209;up in Purmerend.</p>
-      <a class="btn" href="#boeken">Boek je afspraak</a>
+      <button class="btn" data-b="">Boek je afspraak</button>
       <small>Elke dag open, van 09.00 tot 17.00</small>
     </div>
   </div>
@@ -136,76 +135,71 @@ footer{padding:22px var(--rand);border-top:1px solid var(--lijn);font-size:15px}
   </div>
 </section>
 
-<section class="beh" id="behandelingen" aria-label="Behandelingen">
+<section class="beh" id="behandelingen">
+  <h2>Waar kom je voor?</h2>
   <ul>
-    <li>
-      <details name="beh" open>
-        <summary>Brow lamination</summary>
-        <div class="uit"><p>Voor wenkbrauwen die alle kanten op groeien. Je eigen haartjes omhoog en in model, vol en fluffy.</p><img src="img/brow.jpg" alt="Wenkbrauwen na een brow lamination" style="object-position:50% 50%"></div>
-      </details>
-      <button class="btn" data-b="Brow lamination" aria-label="Boek Brow lamination">Boek</button>
-    </li>
-    <li>
-      <details name="beh">
-        <summary>Korean lash lift</summary>
-        <div class="uit"><p>Voor wimpers die recht naar voren staan. Gelift en gekruld, zonder extensions.</p><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:0 50%" loading="lazy"></div>
-      </details>
-      <button class="btn" data-b="Korean lash lift" aria-label="Boek Korean lash lift">Boek</button>
-    </li>
-    <li>
-      <details name="beh">
-        <summary>Brows + lashes</summary>
-        <div class="uit"><p>Allebei in één afspraak, dan ben je in één keer klaar.</p><img src="img/na.jpg" alt="Wenkbrauw en wimpers na de behandeling" style="object-position:96% 50%" loading="lazy"></div>
-      </details>
-      <button class="btn" data-b="Brows en lashes samen" aria-label="Boek Brows en lashes samen">Boek</button>
-    </li>
-    <li>
-      <details name="beh">
-        <summary>Skincare</summary>
-        <div class="uit"><p>Voor een huid die er moe uitziet. Even liggen en niets hoeven.</p><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:50% 25%" loading="lazy"></div>
-      </details>
-      <button class="btn" data-b="Skincare" aria-label="Boek Skincare">Boek</button>
-    </li>
-    <li>
-      <details name="beh">
-        <summary>Make-up</summary>
-        <div class="uit"><p>Voor een feest of een fotomoment. Vertel wat je mooi vindt.</p><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 62%" loading="lazy"></div>
-      </details>
-      <button class="btn" data-b="Make-up" aria-label="Boek Make-up">Boek</button>
-    </li>
+    <li><details name="beh" open>
+      <summary>Brow lamination</summary>
+      <div class="uit"><div><p>Voor wenkbrauwen die alle kanten op groeien. Je eigen haartjes omhoog en in model, vol en fluffy.</p><button class="btn" data-b="Brow lamination">Boek brow lamination</button></div><img src="img/brow.jpg" alt="Wenkbrauwen na een brow lamination" style="object-position:50% 50%"></div>
+    </details></li>
+    <li><details name="beh">
+      <summary>Korean lash lift</summary>
+      <div class="uit"><div><p>Voor wimpers die recht naar voren staan. Gelift en gekruld, zonder extensions.</p><button class="btn" data-b="Korean lash lift">Boek Korean lash lift</button></div><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:0 50%" loading="lazy"></div>
+    </details></li>
+    <li><details name="beh">
+      <summary>Brows en lashes</summary>
+      <div class="uit"><div><p>Allebei in één afspraak, dan ben je in één keer klaar.</p><button class="btn" data-b="Brows en lashes">Boek brows en lashes</button></div><img src="img/na.jpg" alt="Wenkbrauw en wimpers na de behandeling" style="object-position:96% 50%" loading="lazy"></div>
+    </details></li>
+    <li><details name="beh">
+      <summary>Skincare</summary>
+      <div class="uit"><div><p>Voor een huid die er moe uitziet. Even liggen en niets hoeven.</p><button class="btn" data-b="Skincare">Boek skincare</button></div><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:50% 25%" loading="lazy"></div>
+    </details></li>
+    <li><details name="beh">
+      <summary>Make-up</summary>
+      <div class="uit"><div><p>Voor een feest of een fotomoment. Vertel wat je mooi vindt.</p><button class="btn" data-b="Make-up">Boek make-up</button></div><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 62%" loading="lazy"></div>
+    </details></li>
   </ul>
 </section>
 
-<section class="boek" id="boeken">
-  <div class="in">
-    <h2>Wanneer kom je?</h2>
-    <p>Eerst iets vragen? <a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a></p>
-    <p class="vb">Voorbeeld van de online agenda. De tijden zijn niet echt.</p>
+<section class="over" id="over">
+  <figure><img src="img/behandeling.jpg" alt="Behandeling van de wimpers bij SD Beauty" loading="lazy"></figure>
+  <div class="t">
+    <h2>Over SD Beauty</h2>
+    <p>SD Beauty is een beautysalon in Purmerend voor brows, lashes, skincare en make&#8209;up.</p>
+    <p>We gaan uit van wat je al hebt. Je eigen wenkbrauwen, je eigen wimpers en je eigen huid, maar dan op hun mooist.</p>
+    <p>Jij gaat liggen, wij doen de rest.</p>
   </div>
-  <form>
-    <fieldset><legend>Behandeling</legend><div class="op" data-n="b"></div></fieldset>
-    <fieldset><legend>Dag</legend><div class="op dagen" data-n="d"></div></fieldset>
-    <fieldset><legend>Tijd</legend><div class="op tijden" data-n="t"></div></fieldset>
-    <div class="slot"><p class="ber" role="status"></p><button class="btn" type="submit">Bevestig je afspraak</button></div>
-  </form>
+</section>
+
+<section class="vraag" id="vragen">
+  <h2>Goed om te weten</h2>
+  <div>
+    <details><summary>Ik weet niet welke behandeling ik moet kiezen</summary><p>Stuur ons een berichtje op Instagram en vertel wat je graag anders ziet. Dan kiezen we samen.<br><a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a></p></details>
+    <details><summary>Wat is het verschil tussen een lash lift en extensions?</summary><p>Bij extensions komen er losse wimpers bij. Bij een Korean lash lift blijven het je eigen wimpers, die worden gelift en gekruld.</p></details>
+    <details><summary>Kan ik ook in het weekend komen?</summary><p>Ja. We zijn elke dag open, ook op zaterdag en zondag, van 09.00 tot 17.00.</p></details>
+  </div>
 </section>
 
 <section class="plek" id="contact">
-  <figure><img src="img/behandeling.jpg" alt="Behandeling van de wimpers bij SD Beauty" loading="lazy"></figure>
-  <div class="t">
+  <div>
     <h2>Tot in Purmerend</h2>
-    <div class="g">
-      <p>Van IJsendijkstraat 409b<br>Purmerend<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Van+IJsendijkstraat+409b+Purmerend" target="_blank" rel="noopener">Plan je route</a></p>
-      <p>Maandag tot en met zondag<br>09.00 tot 17.00</p>
-      <p><a href="https://www.instagram.com/sdbeautyssalon/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@sdbeautyssalon" target="_blank" rel="noopener">TikTok</a></p>
-    </div>
+    <button class="btn" data-b="">Boek je afspraak</button>
+  </div>
+  <div class="g">
+    <p><b>Adres</b>Van IJsendijkstraat 409b<br>Purmerend<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Van+IJsendijkstraat+409b+Purmerend" target="_blank" rel="noopener">Plan je route</a></p>
+    <p><b>Open</b>Maandag tot en met zondag<br>09.00 tot 17.00</p>
+    <p><b>Contact</b><a href="https://ig.me/m/sdbeautyssalon" target="_blank" rel="noopener">Stuur een DM</a><br><a href="https://www.instagram.com/sdbeautyssalon/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.tiktok.com/@sdbeautyssalon" target="_blank" rel="noopener">TikTok</a></p>
   </div>
 </section>
 </main>
 <footer>Voorbeeldontwerp van De Websitechef. Dit is niet de officiële website van SD Beauty.</footer>
-<div class="plak"><a class="btn" href="#boeken">Boek je afspraak</a></div>
+<dialog aria-labelledby="dk">
+  <h2 id="dk">Hier opent de online agenda</h2>
+  <p></p>
+  <form method="dialog"><button class="btn">Terug naar de site</button></form>
+</dialog>
 <script>
-const $=s=>document.querySelector(s),vn=$('.vn'),form=$('form');
+const $=s=>document.querySelector(s),vn=$('.vn');
 if(matchMedia('(max-width:860px)').matches)$('.vn input').value=34;
 const schuif=$('.vn input'),zet=v=>{schuif.value=v=Math.max(0,Math.min(100,v));vn.style.setProperty('--x',v+'%')};
 schuif.oninput=()=>zet(+schuif.value);
@@ -217,24 +211,10 @@ vn.onpointermove=e=>{if(!start)return;
  if(!sleep&&dx>4&&dx>dy)sleep=true;if(sleep)plek(e)};
 vn.onpointerup=e=>{if(start&&(sleep||Math.abs(e.clientY-start.clientY)<8))plek(e);start=null};
 vn.onpointercancel=()=>start=null;
-const opties=['Brow lamination','Korean lash lift','Brows en lashes samen','Skincare','Make-up'];
-const chip=(n,w,h,i)=>`<label><input type="radio" name="${n}" value="${w}"${i?'':' checked'}><span>${h}</span></label>`;
-$('[data-n=b]').innerHTML=opties.map((o,i)=>chip('b',o,o,i)).join('');
-const nl=(d,o)=>d.toLocaleDateString('nl-NL',o),dagen=[...Array(10)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+i+1);return d});
-$('[data-n=d]').innerHTML=dagen.map((d,i)=>chip('d',i,`${nl(d,{weekday:'short'}).replace('.','')}<b>${d.getDate()}</b>${nl(d,{month:'short'}).replace('.','')}`,i)).join('');
-/* voorbeeldtijden binnen de openingstijden; in de echte site komen ze uit het boekingssysteem */
-const vrij=[['09.00','10.30','13.00','15.30'],['09.30','11.00','14.00'],['10.00','11.30','13.30','14.30','16.00']];
-const tijden=()=>$('[data-n=t]').innerHTML=vrij[new FormData(form).get('d')%3].map((t,i)=>chip('t',t,t,i)).join('');
-const keus=()=>{const f=new FormData(form);return `<b>${f.get('b')}</b><br>${nl(dagen[f.get('d')],{weekday:'long',day:'numeric',month:'long'})} om ${f.get('t')} uur`};
-const toon=()=>$('.ber').innerHTML=keus();
-form.onchange=e=>{if(e.target.name==='d')tijden();toon()};
-tijden();toon();
-form.onsubmit=e=>{e.preventDefault();$('.ber').innerHTML=keus()+'<br>Dit is een voorbeeld, er is niets geboekt. In de echte site vul je nu je naam en telefoonnummer in.'};
+/* in de echte site openen deze knoppen het boekingssysteem, bijvoorbeeld Salonized */
 document.querySelectorAll('[data-b]').forEach(k=>k.onclick=()=>{
- form.querySelector(`[value="${k.dataset.b}"]`).checked=true;toon();$('#boeken').scrollIntoView()});
-const zicht=new Map(),io=new IntersectionObserver(r=>{r.forEach(x=>zicht.set(x.target,x.isIntersecting));
- $('.plak').classList.toggle('aan',![...zicht.values()].some(Boolean))});
-[$('.hero'),$('.boek'),$('footer')].forEach(x=>io.observe(x));
+ $('dialog p').textContent=(k.dataset.b?`Je koos: ${k.dataset.b}. `:'')+'Hier kies je straks je dag en tijd in het boekingssysteem van de salon. Dit is een voorbeeld, er wordt niets geboekt.';
+ $('dialog').showModal()});
 </script>
 </body>
 </html>
