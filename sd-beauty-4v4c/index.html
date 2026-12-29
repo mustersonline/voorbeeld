@@ -10,14 +10,17 @@
 <link rel="icon" href="img/logo.png">
 <style>
 @font-face{font-family:Bod;src:url(img/BodoniModawght400600.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Wind;src:url(img/WindSong400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pop;src:url(img/Poppinswght400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Pop;src:url(img/Poppinswght500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--rood:#5e0113;--nacht:#170709;--inkt:#33121a;--blos:#f6e4de;--wit:#fffaf7;--rand:max(20px,calc((100vw - 1180px)/2));--fg:var(--rood);--bg:var(--wit);--lijn:#5e011338}
+:root{--rood:#5e0113;--taupe:#eadfd6;--inkt:#33121a;--blos:#f6e4de;--wit:#fffaf7;--rand:max(20px,calc((100vw - 1180px)/2));--fg:var(--rood);--bg:var(--wit);--lijn:#5e011338}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--wit);color:var(--inkt);font:400 17px/1.6 Pop,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0}
 ul{list-style:none}
+p{text-wrap:pretty}
+.beh p{text-wrap:balance}
 h2,h3{font-family:Bod,Georgia,serif;font-weight:500;color:var(--fg);text-wrap:balance}
 h2{font-size:clamp(35px,3.5vw,47px);line-height:1.06;letter-spacing:-.02em}
 h3{font-size:clamp(23px,2.3vw,31px);line-height:1.15;letter-spacing:-.01em}
@@ -26,7 +29,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .w{padding-inline:var(--rand)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 32px;border:1px solid var(--fg);border-radius:0;background:var(--fg);color:var(--bg);font:500 16px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 32px;border:1px solid var(--fg);border-radius:99px;background:var(--fg);color:var(--bg);font:500 16px/1.2 Pop,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:var(--bg);color:var(--fg)}
 .acties{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
 .acties a{padding:10px 0;font-weight:500}
@@ -41,25 +44,33 @@ nav a:hover{text-decoration:underline}
 header .btn{min-height:46px;padding-inline:24px;--bg:var(--blos)}
 .ham,.plak,.mob{display:none}
 
-.hero{--bg:var(--blos);background:linear-gradient(var(--blos) 72%,var(--wit) 0);color:var(--rood);padding-block:18px 0;display:grid;justify-items:center;text-align:center}
+.hero{--bg:var(--blos);background:linear-gradient(var(--blos) 74%,var(--wit) 0);color:var(--rood);padding-block:18px 0;display:grid;justify-items:center;text-align:center}
 h1{width:min(660px,100%);font:500 clamp(27px,3vw,42px)/1.1 Bod,Georgia,serif;letter-spacing:-.015em}
-h1 svg{display:block;width:100%;height:auto;margin-top:-4px;overflow:visible}
-h1 text{font:600 176px Bod,Georgia,serif;fill:currentColor;letter-spacing:-2px}
+h1 svg{display:block;width:100%;height:auto;margin-top:-10px;overflow:visible}
+h1 text{font:400 214px Wind,cursive;fill:currentColor;stroke:currentColor;stroke-width:2.5px}
 .hero p{margin:8px 0 20px;max-width:34em}
 .hero .acties{justify-content:center;margin-bottom:34px}
-.hero figure{width:100%;aspect-ratio:1248/455}
+.hero figure{width:100%;aspect-ratio:1248/455;border-radius:24px 24px 50% 50%/24px 24px 21% 21%;overflow:hidden}
 
-.beh{display:grid;grid-template-columns:1fr 2.1fr;gap:32px clamp(32px,6vw,88px);align-items:start}
-.beh .k{position:sticky;top:110px;display:grid;gap:18px}
-.beh li{display:grid;grid-template-columns:190px 1fr auto;gap:30px;align-items:center;padding:20px 0;border-top:1px solid var(--lijn)}
-.beh li:last-child{border-bottom:1px solid var(--lijn)}
-.beh li img{height:128px}
-.beh li p{margin-top:6px;font-size:16px;line-height:1.5}
-.beh li .btn{min-height:48px;padding-inline:26px}
+.beh{display:grid;gap:clamp(28px,3.4vw,46px)}
+.beh .k{display:grid;gap:12px;justify-items:center;text-align:center}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.twee li{display:grid;justify-items:center;text-align:center;align-content:start}
+.twee img{height:auto;aspect-ratio:1.12;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;margin-bottom:22px}
+.twee p{margin:8px 0 18px;max-width:24em}
+.samen{display:flex;align-items:center;justify-content:center;gap:16px 30px;padding:24px 30px;border-radius:99px;background:var(--blos);color:var(--rood)}
+.samen p{font:500 clamp(21px,2vw,27px)/1.25 Bod,Georgia,serif}
+.klein{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.klein li{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
+.klein img{height:190px;border-radius:99px}
+.klein p{margin:6px 0 14px;font-size:16px;line-height:1.5}
+.beh .lijn{background:none;color:var(--rood)}
+.beh .lijn:hover{background:var(--rood);color:var(--wit)}
+.klein .btn{min-height:46px;padding-inline:26px}
 
 .res{--fg:var(--blos);--bg:var(--rood);background:var(--rood);color:var(--blos)}
 .res .k{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(26px,3vw,42px)}
-.vn{position:relative;aspect-ratio:1228/480;overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vn{border-radius:24px;position:relative;aspect-ratio:1228/480;overflow:hidden;--x:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .vn img{position:absolute;inset:0;pointer-events:none}
 .vn .voor{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .vn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
@@ -67,15 +78,44 @@ h1 text{font:600 176px Bod,Georgia,serif;fill:currentColor;letter-spacing:-2px}
 .vn i::after{content:"";position:absolute;bottom:20px;left:50%;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:var(--blos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e0113' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
 .vn input:focus-visible~i::after{outline:3px solid #fff;outline-offset:3px}
 /* labels zitten vast aan de schuiflijn: links ervan is voor, rechts ervan is na */
-.vn span{position:absolute;bottom:20px;height:48px;padding:0 20px;display:grid;place-items:center;background:var(--rood);color:var(--blos);font:500 22px/1 Bod,Georgia,serif;pointer-events:none}
+.vn span{position:absolute;bottom:20px;height:48px;padding:0 20px;display:grid;place-items:center;border-radius:99px;background:var(--rood);color:var(--blos);font:500 21px/1 Bod,Georgia,serif;pointer-events:none}
 .vn .l{right:calc(100% - var(--x) + 34px)}.vn .n{left:calc(var(--x) + 34px)}
 
-.over{--fg:var(--blos);--bg:var(--nacht);--lijn:#f6e4de3d;background:#060405;color:var(--blos);padding-block:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);padding-left:0}
-.over figure{min-height:680px;position:relative}
-.over figure img{position:absolute;inset:0;object-position:50% 60%}
-.over figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,#060405)}
-.over .t{padding-block:clamp(56px,7vw,104px);display:grid;gap:20px;align-content:center;justify-items:start}
+/* lege plekken: hier komt nog een foto of review van de klant */
+.leeg{width:100%;height:100%;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--rood);background:var(--vlak,var(--blos));border:1.5px dashed #5e011366;border-radius:inherit}
+.leeg svg{width:32px;height:32px;margin-bottom:4px}
+.leeg b{font:500 21px/1.2 Bod,Georgia,serif}
+.leeg span{font-size:15px;line-height:1.4;max-width:15em;text-wrap:balance}
+.rev .k{display:grid;gap:12px;justify-items:center;text-align:center;margin-bottom:clamp(26px,3vw,42px)}
+.meer{overflow:hidden}
+.meer .k{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(24px,3vw,40px)}
+.meer .k p{margin-top:10px}
+.pijl{display:flex;gap:10px}
+.pijl button{flex:none;padding:0;display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--rood);border-radius:50%;background:none;color:var(--rood);cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+.pijl button:hover:not(:disabled){background:var(--rood);color:var(--wit)}
+.pijl button:disabled{opacity:.35;cursor:default}
+.pijl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.meer ul{display:flex;gap:clamp(14px,1.8vw,24px);margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scroll-padding-inline:var(--rand);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.meer ul::-webkit-scrollbar{display:none}
+.meer li{flex:0 0 clamp(250px,24vw,330px);scroll-snap-align:start}
+.meer .f{aspect-ratio:.82;border-radius:50% 50% 24px 24px/41% 41% 24px 24px;overflow:hidden}
+.meer li>p{margin-top:14px;text-align:center;font:500 20px/1.3 Bod,Georgia,serif;color:var(--rood)}
+.rev{--vlak:var(--wit);background:var(--blos)}
+.rev ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.rev li{padding:28px;border-radius:24px;background:var(--wit);border:1.5px dashed #5e011366;display:grid;gap:12px;align-content:start;color:var(--rood)}
+.rev li>b{font:500 21px/1.3 Bod,Georgia,serif}
+.rev .wie{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.4}
+.rev .wie i{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--blos)}
+.rev .wie svg{width:24px;height:24px}
+.con figure{height:clamp(220px,19vw,270px);border-radius:24px;margin-top:26px;--vlak:var(--taupe)}
+.over{--vlak:var(--blos);--bg:var(--taupe);background:var(--taupe);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,7vw,104px);align-items:center}
+.duo{position:relative;width:100%;max-width:470px;justify-self:center;padding:0 0 40px}
+.over figure{aspect-ratio:.82;width:88%;border-radius:50%}
+.duo img{position:absolute;right:0;bottom:0;width:42%;height:auto;aspect-ratio:.8;border-radius:50%;object-position:42% 60%;border:6px solid var(--taupe)}
+.over h2 span{display:block;margin:-.1em 0 0 -.04em;white-space:nowrap;font:400 1.75em/1.15 Wind,cursive;letter-spacing:0;-webkit-text-stroke:.6px currentColor}
+.over .t{display:grid;gap:20px;align-content:center;justify-items:start}
 .over p{max-width:34em}
+.over .vul{padding:14px 20px;border:1.5px dashed #5e011366;border-radius:18px;color:var(--rood)}
 .over ul{width:100%;margin:12px 0}
 .over li{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 24px;padding:14px 0;border-top:1px solid var(--lijn);font-size:16px}
 .over li:last-child{border-bottom:1px solid var(--lijn)}
@@ -91,7 +131,7 @@ details[open]>summary::after{background-size:100% 1.5px,0 0}
 summary:hover{text-decoration:underline;text-underline-offset:4px}
 .vrg details p{padding:0 40px 24px 0}
 
-.con{--bg:var(--blos);background:var(--blos);display:grid;grid-template-columns:1fr 2.1fr;gap:32px clamp(32px,6vw,88px);align-items:start}
+.con{--bg:var(--blos);background:var(--blos);display:grid;grid-template-columns:1fr 1.7fr;gap:32px clamp(32px,6vw,88px);align-items:start}
 .con .g{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
 .con h3{margin-bottom:8px}
 .con .g a{display:inline-block;padding:8px 0;font-weight:500;color:var(--rood)}
@@ -109,8 +149,8 @@ footer{--fg:var(--blos);--bg:var(--rood);--lijn:#f6e4de3d;background:var(--rood)
 .soc svg{width:25px;height:25px;fill:currentColor}
 .onder{margin-top:32px;padding-top:20px;border-top:1px solid var(--lijn);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px}
 
-dialog{width:min(440px,calc(100vw - 40px));padding:34px;border:0;background:var(--wit);color:var(--inkt)}
-dialog::backdrop{background:#170709cc}
+dialog{width:min(440px,calc(100vw - 40px));padding:34px;border:0;border-radius:24px;background:var(--wit);color:var(--inkt)}
+dialog::backdrop{background:#33121acc}
 dialog h2{font-size:32px;margin-bottom:12px}
 dialog .btn{width:100%;margin-top:22px}
 
@@ -135,23 +175,32 @@ dialog .btn{width:100%;margin-top:22px}
  .hero p{margin:6px 0 16px}
  .hero .acties{margin-bottom:26px;gap:4px 24px;flex-direction:column;width:100%}
  .hero .btn{width:100%}
- .hero figure{width:calc(100% + 2*var(--rand));aspect-ratio:1.12}
+ .hero figure{width:calc(100% + 2*var(--rand));aspect-ratio:1.1;border-radius:0 0 50% 50%/0 0 13% 13%}
  .hero figure img{object-position:7% 50%}
- .beh,.vrg,.con,.over{grid-template-columns:minmax(0,1fr)}
- .beh .k{position:static}
- .vn{--x:42%;aspect-ratio:1.05;margin-inline:calc(var(--rand)*-1)}
+ .rev ul{grid-template-columns:minmax(0,1fr)}
+ .vrg,.con,.over{grid-template-columns:minmax(0,1fr)}
+ .vn{--x:42%;aspect-ratio:1.05}
  .vn img{object-position:14% 50%}
- .over{padding-inline:0;gap:0}
- .over figure{min-height:0;aspect-ratio:1.02}
- .over figure::after{background:linear-gradient(transparent 70%,#060405)}
- .over .t{padding:16px var(--rand) 64px}
+ .duo{max-width:330px}
+ .over h2 span{font-size:clamp(46px,14.5vw,74px)}
  footer{padding-block:36px 26px}
 }
 @media(max-width:560px){
- .beh li{grid-template-columns:104px 1fr;gap:4px 18px;padding:18px 0;align-items:start}
- .beh li img{height:136px;grid-row:span 2}
- .beh li p{font-size:15px;margin-top:4px}
- .beh li .btn{justify-self:start;align-self:end;min-height:44px;margin-top:8px}
+ .meer li{flex-basis:70vw}
+ .meer .k{align-items:center;gap:12px}
+ .pijl button{width:48px;height:48px}
+ .leeg b{font-size:19px}
+ .rev li{padding:22px}
+ .twee,.klein{gap:16px}
+ .twee img{aspect-ratio:.86;margin-bottom:16px;border-radius:99px 99px 18px 18px}
+ .twee h3,.klein h3{font-size:22px}
+ .twee p,.klein p{font-size:15px;line-height:1.45;margin:6px 0 14px}
+ .twee li>div,.klein li>div{display:flex;flex-direction:column;height:100%;width:100%}
+ .twee li,.klein li{align-content:stretch;grid-template-rows:auto 1fr}
+ .twee .btn,.klein .btn{width:100%;margin-top:auto;padding-inline:10px;min-height:48px;font-size:15px}
+ .samen{flex-direction:column;text-align:center;border-radius:24px;padding:22px 20px}
+ .klein li{grid-template-columns:minmax(0,1fr);gap:14px;text-align:center}
+ .klein img{height:130px;border-radius:99px}
  .over li,.con .g{grid-template-columns:minmax(0,1fr)}
  .con .g{gap:24px}
  .over .btn,.con .acties .btn{width:100%}
@@ -168,7 +217,7 @@ dialog .btn{width:100%;margin-top:22px}
 </style>
 </head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cam" viewBox="0 0 32 32"><path d="M4 10h6l2.5-4h7L22 10h6v16H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="17.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol><symbol id="ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol></svg>
 <header class="w">
   <a class="logo" href="#top"><img src="img/logo.png" alt="SD Beauty"></a>
   <button class="ham" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
@@ -178,7 +227,7 @@ dialog .btn{width:100%;margin-top:22px}
 <main>
 <section class="hero w">
   <h1 aria-label="Wakker worden met mooie brows">Wakker worden met mooie
-    <svg viewBox="0 0 1000 262" aria-hidden="true"><path id="boog" d="M44 248C270 158 570 62 1010 212" fill="none"/><text><textPath href="#boog"><tspan font-size="168">b</tspan><tspan font-size="165">r</tspan><tspan font-size="161">o</tspan><tspan font-size="155">o</tspan><tspan font-size="149">o</tspan><tspan font-size="142">o</tspan><tspan font-size="135">o</tspan><tspan font-size="127">o</tspan><tspan font-size="118">o</tspan><tspan font-size="109">o</tspan><tspan font-size="100">o</tspan><tspan font-size="90">w</tspan><tspan font-size="80">s</tspan></textPath></text></svg>
+    <svg viewBox="0 28 1000 262" aria-hidden="true"><path id="boog" d="M-16 262C214 150 584 128 1000 238" fill="none"/><text><textPath href="#boog">brooooows</textPath></text></svg>
   </h1>
   <p>Beautysalon in Purmerend voor brows, lashes, skincare en make&#8209;up.</p>
   <div class="acties"><button class="btn" data-b="">Boek je afspraak</button><a href="#behandelingen">Bekijk de behandelingen</a></div>
@@ -187,12 +236,14 @@ dialog .btn{width:100%;margin-top:22px}
 
 <section class="beh w" id="behandelingen">
   <div class="k"><h2>Behandelingen</h2><p>Kies je behandeling en boek online een dag en tijd die jou uitkomt.</p></div>
-  <ul>
-    <li><img src="img/na.jpg" alt="Wenkbrauw na een brow lamination" style="object-position:94% 50%" loading="lazy"><div><h3>Brow lamination</h3><p>Je eigen haartjes omhoog en in model. Vol en fluffy.</p></div><button class="btn" data-b="Brow lamination" aria-label="Boek Brow lamination">Boek</button></li>
-    <li><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:6% 50%" loading="lazy"><div><h3>Korean lash lift</h3><p>Je eigen wimpers gelift en gekruld, zonder extensions.</p></div><button class="btn" data-b="Korean lash lift" aria-label="Boek Korean lash lift">Boek</button></li>
-    <li><img src="img/brow.jpg" alt="Wenkbrauw en wimpers na de behandeling" style="object-position:6% 50%" loading="lazy"><div><h3>Brows en lashes samen</h3><p>Een brow lamination en Korean lash lift in één afspraak.</p></div><button class="btn" data-b="Brows en lashes samen" aria-label="Boek Brows en lashes samen">Boek</button></li>
-    <li><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:30% 30%" loading="lazy"><div><h3>Skincare</h3><p>Een gezichtsbehandeling voor een frisse, stralende huid.</p></div><button class="btn" data-b="Skincare" aria-label="Boek Skincare">Boek</button></li>
-    <li><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 85%" loading="lazy"><div><h3>Make-up</h3><p>Voor een feest, een fotomoment of gewoon omdat het kan.</p></div><button class="btn" data-b="Make-up" aria-label="Boek Make-up">Boek</button></li>
+  <ul class="twee">
+    <li><img src="img/na.jpg" alt="Wenkbrauw na een brow lamination" style="object-position:96% 50%" loading="lazy"><div><h3>Brow lamination</h3><p>Je eigen haartjes omhoog en in model. Vol en fluffy.</p><button class="btn" data-b="Brow lamination">Boek brows</button></div></li>
+    <li><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:4% 50%" loading="lazy"><div><h3>Korean lash lift</h3><p>Je eigen wimpers gelift en gekruld, zonder extensions.</p><button class="btn" data-b="Korean lash lift">Boek lashes</button></div></li>
+  </ul>
+  <div class="samen"><p>Liever allebei? Dat kan in één afspraak.</p><button class="btn lijn" data-b="Brows en lashes samen">Boek samen</button></div>
+  <ul class="klein">
+    <li><img src="img/skincare.jpg" alt="Gezichtsbehandeling met stoom in de salon" style="object-position:38% 50%" loading="lazy"><div><h3>Skincare</h3><p>Een gezichtsbehandeling voor een frisse, stralende huid.</p><button class="btn lijn" data-b="Skincare">Boek skincare</button></div></li>
+    <li><img src="img/makeup.jpg" alt="Make-uptafel met verlichte spiegel in de salon" style="object-position:50% 85%" loading="lazy"><div><h3>Make-up</h3><p>Voor een feest, een fotomoment of gewoon omdat het kan.</p><button class="btn lijn" data-b="Make-up">Boek make-up</button></div></li>
   </ul>
 </section>
 
@@ -206,10 +257,24 @@ dialog .btn{width:100%;margin-top:22px}
   </div>
 </section>
 
+<section class="meer w" id="fotos">
+  <div class="k"><div><h2>Meer resultaten</h2><p>Behandelingen uit de salon.</p></div>
+    <div class="pijl"><button aria-label="Vorige foto's"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button aria-label="Volgende foto's"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div></div>
+  <ul tabindex="0" aria-label="Resultaten">
+    <li><div class="f"><img src="img/brow.jpg" alt="Volle wenkbrauw na een brow lamination" style="object-position:5% 50%" loading="lazy"></div><p>Brow lamination</p></li>
+    <li><div class="f"><img src="img/lash.jpg" alt="Gekrulde wimpers na een Korean lash lift" style="object-position:3% 50%" loading="lazy"></div><p>Korean lash lift</p></li>
+    <li><div class="f"><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto lash lift</b><span>Voor en na, van opzij</span></div></div><p>Korean lash lift</p></li>
+    <li><div class="f"><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto make&#8209;uplook</b><span>Klant klaar voor een feest</span></div></div><p>Make&#8209;up</p></li>
+    <li><div class="f"><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto skincare</b><span>Huid na de behandeling</span></div></div><p>Skincare</p></li>
+    <li><div class="f"><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto brows</b><span>Een ander model wenkbrauw</span></div></div><p>Brow lamination</p></li>
+  </ul>
+</section>
+
 <section class="over w" id="over">
-  <figure><img src="img/behandeling.jpg" alt="Behandeling van de wimpers bij SD Beauty" loading="lazy"></figure>
+  <div class="duo"><figure><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto eigenaresse</b><span>Portret in de salon</span></div></figure><img src="img/behandeling.jpg" alt="Behandeling van de wimpers bij SD Beauty" loading="lazy"></div>
   <div class="t">
-    <h2>Over SD Beauty</h2>
+    <h2>Over <span>SD Beauty</span></h2>
+    <p class="vul">Hier stelt de eigenaresse zich voor: haar naam, hoe ze is begonnen en wat ze het liefst doet.</p>
     <p>We gaan uit van wat je al hebt: je eigen wenkbrauwen, je eigen wimpers en je eigen huid. Die laten we zo mooi mogelijk uitkomen, zodat je je op je best voelt.</p>
     <ul>
       <li><b>Natuurlijk</b><span>Bij brows en lashes werken we met je eigen haartjes.</span></li>
@@ -218,6 +283,15 @@ dialog .btn{width:100%;margin-top:22px}
     </ul>
     <button class="btn" data-b="">Boek je afspraak</button>
   </div>
+</section>
+
+<section class="rev w" id="reviews">
+  <div class="k"><h2>Wat klanten zeggen</h2><p>Hier komen echte reviews, bijvoorbeeld van Google.</p></div>
+  <ul>
+    <li><b>Review over brows</b><div class="wie"><i><svg aria-hidden="true"><use href="#cam"/></svg></i><span>Foto klant<br>Voornaam en behandeling</span></div></li>
+    <li><b>Review over de lash lift</b><div class="wie"><i><svg aria-hidden="true"><use href="#cam"/></svg></i><span>Foto klant<br>Voornaam en behandeling</span></div></li>
+    <li><b>Review over skincare of make&#8209;up</b><div class="wie"><i><svg aria-hidden="true"><use href="#cam"/></svg></i><span>Foto klant<br>Voornaam en behandeling</span></div></li>
+  </ul>
 </section>
 
 <section class="vrg w" id="vragen">
@@ -232,7 +306,7 @@ dialog .btn{width:100%;margin-top:22px}
 </section>
 
 <section class="con w" id="contact">
-  <h2>Hier vind je ons</h2>
+  <div><h2>Hier vind je ons</h2><figure><div class="leeg"><svg aria-hidden="true"><use href="#cam"/></svg><b>Foto salon</b><span>De ingang of de behandelkamer</span></div></figure></div>
   <div class="g">
     <div><h3>Adres</h3><p>Van IJsendijkstraat 409b<br>Purmerend</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Van+IJsendijkstraat+409b+Purmerend" target="_blank" rel="noopener">Plan je route</a></div>
     <div><h3>Open</h3><p>Maandag tot en met zondag<br>09.00 tot 17.00</p></div>
@@ -267,6 +341,11 @@ vn.onpointermove=e=>{if(!start)return;
  if(!sleep&&dx>4&&dx>dy)sleep=true;if(sleep)plek(e)};
 vn.onpointerup=e=>{if(start&&(sleep||Math.abs(e.clientY-start.clientY)<8))plek(e);start=null};
 vn.onpointercancel=()=>start=null;
+/* resultaten: vegen of met de pijltjes */
+const baan=$('.meer ul'),[terug,verder]=document.querySelectorAll('.pijl button');
+const stap=n=>baan.scrollBy({left:n*(baan.children[1].offsetLeft-baan.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const eind=()=>{terug.disabled=baan.scrollLeft<8;verder.disabled=baan.scrollLeft+baan.clientWidth>baan.scrollWidth-8};
+terug.onclick=()=>stap(-1);verder.onclick=()=>stap(1);baan.onscroll=eind;addEventListener('resize',eind);eind();
 const ham=$('.ham'),isOpen=()=>ham.getAttribute('aria-expanded')==='true',menu=o=>ham.setAttribute('aria-expanded',o);
 ham.onclick=()=>menu(!isOpen());
 document.addEventListener('click',e=>{if(e.target.closest('nav a')||!e.target.closest('header'))menu(false)});
